@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vicino//Esempio per la demo//IT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Appuntamenti di Maria (esempio inventato)
+BEGIN:VEVENT
+UID:esempio-1@vicino
+DTSTAMP:20261202T080000Z
+DTSTART;TZID=Europe/Rome:20261203T103000
+DTEND;TZID=Europe/Rome:20261203T110000
+SUMMARY:Visita dal medico di famiglia
+LOCATION:Studio medico\, Via degli Esempi 1\, Roma (indirizzo inventato)
+DESCRIPTION:Questa descrizione viene ignorata da Vicino: dall'import entran
+ o solo titolo\, data\, ora e luogo.
+END:VEVENT
+BEGIN:VEVENT
+UID:esempio-2@vicino
+DTSTAMP:20261202T080000Z
+DTSTART:20261205T150000Z
+DTEND:20261205T153000Z
+SUMMARY:Controllo dal dentista
+LOCATION:Ambulatorio di quartiere (indirizzo inventato)
+END:VEVENT
+END:VCALENDAR

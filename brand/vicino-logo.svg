@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="640" height="160" role="img" aria-label="Vicino">
+  <!-- Logo orizzontale: simbolo + scritta "vicino" (minuscolo, Avenir Next Bold) -->
+  <g transform="translate(4 4)">
+    <rect width="32" height="32" rx="9" fill="#26335E"/>
+    <path d="M6 25V15.5a4.25 4.25 0 0 1 8.5 0V25z" fill="#F2B441"/>
+    <path d="M18 25V15.5a3.25 3.25 0 0 1 6.5 0V25" fill="none" stroke="#F2B441" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4.5 25.5h23" stroke="#F2B441" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- shortcut: la scritta usa il font del sistema (Avenir Next sul Mac); per la stampa professionale va convertita in tracciati -->
+  <text x="46" y="29" font-family="'Avenir Next', Avenir, 'Nunito Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="26" letter-spacing="-0.3" fill="#26335E">vicino</text>
+</svg>

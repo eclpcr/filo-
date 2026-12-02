@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="it" data-testo="grande">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F8">
+<title>Vicino – Maria</title>
+<style>
+  /* =========================================================
+     SISTEMA DI DESIGN "VICINO" (uguale in familiare.html)
+     azzurro, verde acqua, bianco = marchio · corallo = accento
+     verde / arancione / rosso = SOLO stato dei valori
+     Qui le misure sono in "rem": cambiano con la dimensione del testo
+     ========================================================= */
+  :root {
+    --azzurro: #26335E;  --azzurro-scuro: #1A2447;  --azzurro-chiaro: #E7EAF4;
+    --acqua: #3B7A63;    --acqua-scuro: #2A5B49;    --acqua-chiaro: #E1F0E9;
+    --corallo: #D0644A;  --corallo-scuro: #B1432D;  --corallo-chiaro: #FBE9E4;
+
+    --sfondo: #F5F5F8;   --superficie: #FFFFFF;     --superficie-2: #F9F9FB;
+    --testo: #1C2238;    --testo-2: #565C74;        --bordo: #E2E4EC;   --separatore: #ECEDF2;
+
+    --ok: #2E7A55;   --ok-chiaro: #E2F1E8;
+    --att: #D99A16;  --att-scuro: #7A5200;  --att-chiaro: #FCF2D9;
+    --crit: #B1432D; --crit-chiaro: #FBE5DF;
+    --vuoto: #8E93A8;
+
+    --r-m: 18px; --r-l: 24px; --r-pill: 999px;
+    --ombra-1: 0 1px 2px rgba(28, 34, 56, .05), 0 3px 12px rgba(28, 34, 56, .06);
+    --ombra-2: 0 8px 28px rgba(28, 34, 56, .16);
+    --barra-h: 80px;
+    --durata: .22s;
+  }
+  html { font-size: 24px; -webkit-text-size-adjust: 100%; }
+  html[data-testo="normale"]     { font-size: 20px; }
+  html[data-testo="grande"]      { font-size: 24px; }
+  html[data-testo="molto-grande"]{ font-size: 28px; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--sfondo); color: var(--testo);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem; line-height: 1.35; -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 4px solid var(--testo); outline-offset: 3px; border-radius: 8px; }
+
+  .ic { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  main {
+    max-width: 520px; margin: 0 auto;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(var(--barra-h) + 32px + env(safe-area-inset-bottom));
+  }
+  .vista { animation: entra var(--durata) ease-out; }
+  @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .scheda { background: var(--superficie); border-radius: var(--r-l); box-shadow: var(--ombra-1); padding: .85rem; margin-bottom: .7rem; }
+  h1 { font-size: 1.5rem; margin: 0; line-height: 1.15; letter-spacing: -.01em; }
+  h2 { font-size: 1.15rem; margin: 0 0 .6rem; display: flex; align-items: center; gap: .4rem; }
+  .sotto { margin: .15rem 0 0; color: var(--testo-2); }
+  .titolo-vista { font-size: 1.6rem; font-weight: 800; margin: .3rem 0 .7rem; letter-spacing: -.02em; }
+
+  /* ====== INTESTAZIONE ====== */
+  .intestazione { border-top: 6px solid var(--acqua); }
+  .marchio { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; font-weight: 800; color: var(--acqua-scuro); margin-bottom: .35rem; }
+  .marchio svg { width: 1.3rem; height: 1.3rem; }
+
+  /* Messaggio rassicurante */
+  .rassicura { display: flex; gap: .6rem; align-items: center; border-left: 8px solid var(--vuoto); }
+  .rassicura.ok { border-left-color: var(--ok); }
+  .rassicura.attenzione { border-left-color: var(--att); }
+  .rassicura.critico { border-left-color: var(--crit); }
+  .rassicura .emoji { font-size: 1.8rem; line-height: 1; }
+  .rassicura p { margin: 0; font-weight: 700; }
+
+  /* ====== PROMEMORIA DI LUCA ====== */
+  #pm-maria { border-top: 6px solid var(--azzurro); }
+  #pm-maria p { margin: 0; color: var(--testo-2); }
+  .pm-voce { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem; margin-top: .5rem;
+    background: var(--superficie); border: 2px solid var(--bordo); border-left: 10px solid var(--azzurro); border-radius: var(--r-m); }
+  .pm-voce.ora-di-farlo { border-color: var(--corallo); background: var(--corallo-chiaro); animation: respiro 2.4s ease-in-out infinite; }
+  .pm-voce.fatto { border-color: var(--bordo); border-left-color: var(--ok); background: #EEF6F1; }
+  .pm-voce.appena-fatto { animation: pop .5s ease-out; }
+  .pm-ora { font-size: 1.15rem; font-weight: 800; color: var(--azzurro); min-width: 3.4rem; font-variant-numeric: tabular-nums; }
+  .pm-testo { flex: 1 1 7rem; min-width: 0; font-size: 1.05rem; font-weight: 700; overflow-wrap: break-word; }
+  .pm-note { display: block; font-size: .95rem; font-weight: 400; color: var(--testo-2); margin-top: .15rem; }
+  .pm-avviso { display: block; font-size: 1rem; font-weight: 800; color: var(--corallo-scuro); margin-top: .15rem; }
+  .pm-ok { flex-basis: 100%; font-size: 1rem; font-weight: 800; color: var(--ok); }
+
+  /* ====== I TUOI VALORI ====== */
+  .riquadro { display: flex; align-items: flex-start; gap: .6rem; padding: .6rem .7rem; margin-top: .5rem; border-radius: var(--r-m);
+    border: 2px solid var(--bordo); border-left: 10px solid var(--vuoto); background: var(--superficie); }
+  .riquadro.ok { border-left-color: var(--ok); }
+  .riquadro.attenzione { border-left-color: var(--att); }
+  .riquadro.critico { border-left-color: var(--crit); }
+  .icona { flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+  .icona .ic { width: 1.25rem; height: 1.25rem; }
+  .bg-glicemia { background: var(--corallo-scuro); } .bg-battito { background: var(--corallo); }
+  .bg-pressione { background: var(--azzurro); }      .bg-passi { background: var(--acqua); }
+  .riquadro .testi { flex: 1; min-width: 0; }
+  .riquadro .nome { font-size: 1.05rem; font-weight: 700; }
+  .riquadro .unita { font-size: .8rem; color: var(--testo-2); }
+  .riquadro .valore { font-size: 1.6rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .riquadro .icona { width: 2rem; height: 2rem; }
+  html[data-testo="molto-grande"] .riquadro .valore { font-size: 1.45rem; }
+  html[data-testo="molto-grande"] .riquadro { padding-left: .5rem; }
+
+  .etichetta { display: inline-flex; align-items: center; gap: .25rem; margin-top: .25rem; padding: .1rem .55rem; border-radius: var(--r-pill);
+    font-size: .8rem; font-weight: 700; background: #EEEFF4; color: var(--testo-2); }
+  .etichetta.ok { background: var(--ok-chiaro); color: var(--ok); }
+  .etichetta.attenzione { background: var(--att-chiaro); color: var(--att-scuro); }
+  .etichetta.critico { background: var(--crit-chiaro); color: var(--crit); }
+  .badge-orologio { display: inline-flex; align-items: center; gap: .2rem; margin: .25rem 0 0 .2rem; padding: .1rem .5rem; border-radius: var(--r-pill); font-size: .75rem; font-weight: 700; background: var(--azzurro-chiaro); color: var(--azzurro-scuro); }
+  .badge-orologio .ic { width: .95rem; height: .95rem; }
+  .aggiornamento { margin: .5rem 0 0; font-size: .8rem; color: var(--testo-2); }
+
+  /* ====== PULSANTI ====== */
+  button { cursor: pointer; }
+  .grande-btn, #misura, #sos, #si, #no {
+    width: 100%; min-height: 3.3rem; margin-top: .6rem; border: none; border-radius: 20px;
+    font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: .5rem;
+    transition: transform .12s ease; text-decoration: none;
+  }
+  .grande-btn:active, #misura:active, #sos:active, #si:active, #no:active { transform: scale(.97); }
+  #misura { background: var(--azzurro); color: #fff; box-shadow: 0 6px 16px rgba(38, 51, 94, .3); }
+  #misura:disabled { background: var(--azzurro-scuro); cursor: wait; animation: respiro 1.2s ease-in-out infinite; }
+  .btn-aiuto-rapido { background: var(--corallo-chiaro); color: var(--corallo-scuro); border: 2px solid var(--corallo) !important; }
+  .pm-fatto { flex-basis: 100%; min-height: 64px; border: 0; border-radius: 16px; background: var(--acqua); color: #fff; font-size: 1.1rem; font-weight: 800;
+    box-shadow: 0 4px 10px rgba(59, 122, 99, .3); }
+  .pm-fatto:active { transform: scale(.97); }
+
+  /* ====== MESSAGGIO ====== */
+  #messaggio { display: flex; gap: .6rem; align-items: flex-start; margin-top: .7rem; padding: .75rem; border-radius: 20px; background: var(--superficie);
+    border: 3px solid var(--azzurro); font-size: 1.1rem; font-weight: 600; box-shadow: var(--ombra-1); animation: entra .35s ease-out; }
+  #messaggio .emoji { font-size: 1.6rem; line-height: 1; }
+  #messaggio.ok { border-color: var(--ok); background: #EEF6F1; }
+  #messaggio.attenzione { border-color: var(--att); background: #FCF5E2; }
+  #messaggio.critico, #messaggio.sos { border-color: var(--crit); background: #FBE5DF; }
+
+  /* ====== AIUTO ====== */
+  #sos { min-height: 5rem; background: var(--crit); color: #fff; font-size: 1.4rem; box-shadow: 0 6px 18px rgba(177, 67, 45, .35); margin-top: 0; }
+  #conferma, #conferma-112 { padding: .85rem; border: 4px solid var(--crit); border-radius: var(--r-l); background: var(--superficie); text-align: center; box-shadow: var(--ombra-1); animation: entra .25s ease-out; }
+  #conferma p, #conferma-112 p { margin: 0 0 .2rem; font-size: 1.35rem; font-weight: 800; }
+  .scelte { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  #si, .si { background: var(--crit); color: #fff; }
+  #no, .no { background: var(--azzurro-chiaro); color: var(--testo); }
+  .chiama { background: var(--superficie); color: var(--testo); border: 2px solid var(--bordo) !important; justify-content: flex-start !important; padding: 0 .7rem; min-height: 4rem !important; text-align: left; }
+  .chiama .tondo { width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
+  .chiama .chi { flex: 1; min-width: 0; }
+  .chiama small { display: block; font-size: .75rem; font-weight: 600; color: var(--testo-2); }
+  .chiama.manca { opacity: .7; }
+  .chiama-112 { background: var(--corallo-scuro); color: #fff; border-color: var(--corallo-scuro) !important; }
+  .chiama-112 small { color: #FBE5DF; }
+  .nota { font-size: .8rem; color: var(--testo-2); margin: .6rem .2rem 0; }
+
+  /* ====== ANDAMENTO ====== */
+  .grafico { position: relative; height: 9rem; margin-top: .4rem; }
+  .frase { margin: 0 0 .2rem; font-weight: 700; }
+  .vuoto { padding: .8rem; border-radius: var(--r-m); border: 2px dashed var(--bordo); color: var(--testo-2); text-align: center; font-size: .9rem; }
+
+  /* ====== PROFILO ====== */
+  .id-medico { padding: 0; overflow: hidden; }
+  .id-testa { display: flex; align-items: center; gap: .5rem; padding: .7rem .85rem; background: linear-gradient(135deg, var(--azzurro), var(--acqua)); color: #fff; }
+  .id-testa .ic { width: 1.5rem; height: 1.5rem; }
+  .id-testa b { font-size: 1.1rem; flex: 1; }
+  .id-esempio { font-size: .7rem; font-weight: 800; background: rgba(255,255,255,.22); padding: .1rem .5rem; border-radius: var(--r-pill); }
+  .id-nome { padding: .7rem .85rem .2rem; font-size: 1.3rem; font-weight: 800; }
+  .id-riga { padding: .45rem .85rem; border-top: 1px solid var(--separatore); }
+  .id-riga span { display: block; font-size: .75rem; font-weight: 700; color: var(--testo-2); text-transform: uppercase; letter-spacing: .03em; }
+  .id-riga b { font-weight: 600; overflow-wrap: anywhere; }
+  .id-nota { font-size: .72rem; color: var(--testo-2); padding: .5rem .85rem .7rem; border-top: 1px solid var(--separatore); }
+
+  .modulo-profilo label { display: block; font-weight: 700; margin: .6rem 0 .25rem; font-size: .9rem; }
+  .modulo-profilo input, .modulo-profilo select, .modulo-profilo textarea { width: 100%; min-height: 2.6rem; padding: .35rem .5rem; border: 2px solid var(--bordo); border-radius: 12px; background: var(--superficie); }
+  .modulo-profilo textarea { min-height: 3.6rem; resize: vertical; }
+  .modulo-profilo input:focus, .modulo-profilo select:focus, .modulo-profilo textarea:focus { outline: none; border-color: var(--azzurro); box-shadow: 0 0 0 3px rgba(38,51,94,.2); }
+  .aiuto-campo { font-size: .72rem; color: var(--testo-2); margin: .2rem 0 0; }
+
+  .gruppo-titolo { margin: 1.1rem .3rem .4rem; font-size: .75rem; font-weight: 800; color: var(--testo-2); text-transform: uppercase; letter-spacing: .05em; }
+  .gruppo { background: var(--superficie); border-radius: var(--r-l); box-shadow: var(--ombra-1); overflow: hidden; }
+  .riga { display: flex; align-items: center; gap: .55rem; min-height: 64px; padding: .45rem .7rem; border-bottom: 1px solid var(--separatore); }
+  .gruppo > .riga:last-child { border-bottom: 0; }
+  .riga-testo { flex: 1; min-width: 0; }
+  .riga-testo b { display: block; font-weight: 700; }
+  .riga-testo small { display: block; font-size: .75rem; color: var(--testo-2); }
+  .tondo-icona { width: 2rem; height: 2rem; border-radius: 10px; display: grid; place-items: center; color: #fff; flex: none; }
+  .tondo-icona .ic { width: 1.1rem; height: 1.1rem; }
+
+  .dimensioni { display: grid; grid-template-columns: 1fr; gap: .35rem; padding: .5rem .7rem .7rem; }
+  .dimensioni button { min-height: 64px; border-radius: 14px; border: 2px solid var(--bordo); background: var(--superficie); font-weight: 800; }
+  .dimensioni button[aria-pressed="true"] { border-color: var(--azzurro); background: var(--azzurro); color: #fff; }
+
+  .interruttore { appearance: none; -webkit-appearance: none; width: 64px; height: 38px; flex: none; border-radius: var(--r-pill); background: #CDD0DC; position: relative; cursor: pointer; transition: background var(--durata); margin: 0; }
+  .interruttore::before { content: ""; position: absolute; top: 3px; left: 3px; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: transform var(--durata); }
+  .interruttore:checked { background: var(--acqua); }
+  .interruttore:checked::before { transform: translateX(26px); }
+  .pill { display: inline-block; padding: .1rem .5rem; border-radius: var(--r-pill); font-size: .72rem; font-weight: 800; background: #EEEFF4; color: var(--testo-2); }
+  .pill.acqua { background: var(--acqua-chiaro); color: var(--acqua-scuro); }
+  .testo-info { padding: .7rem; font-size: .85rem; }
+  .testo-info p { margin: 0 0 .5rem; }
+  .testo-info p:last-child { margin: 0; }
+  .piede { text-align: center; color: var(--testo-2); font-size: .7rem; margin-top: 1.2rem; }
+
+  /* ====== DEMO (solo per chi presenta) ====== */
+  #apri-demo { display: block; width: auto; min-height: 44px; margin: 1.6rem auto 0; padding: 8px 16px; border: 0; background: none; color: var(--testo-2); font-size: 16px; text-decoration: underline; }
+  #demo { margin-top: 8px; padding: 12px; border: 2px dashed #C3C7D6; border-radius: var(--r-l); }
+  #demo button { width: 100%; min-height: 56px; margin-top: 8px; border-radius: 14px; background: var(--superficie); color: var(--azzurro); border: 2px solid var(--azzurro); font-size: 18px; font-weight: 700; }
+
+  /* ====== BARRA DI NAVIGAZIONE (dimensioni fisse, sempre leggibile) ====== */
+  .barra-tab { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; justify-content: center; gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.95);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--bordo); }
+  .tab { flex: 1; max-width: 130px; min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    border: 0; border-radius: 16px; background: none; color: var(--testo-2); font-size: 16px; font-weight: 700; }
+  .tab .ic { width: 30px; height: 30px; }
+  .tab[aria-current="page"] { color: var(--azzurro-scuro); background: var(--azzurro-chiaro); }
+  .tab[data-vista="aiuto"] { color: var(--corallo-scuro); }
+  .tab[data-vista="aiuto"][aria-current="page"] { background: var(--corallo-chiaro); }
+
+  .toast { position: fixed; left: 50%; bottom: calc(var(--barra-h) + 20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90;
+    background: var(--testo); color: #fff; padding: 14px 20px; border-radius: 16px; font-weight: 700; font-size: 18px; box-shadow: var(--ombra-2); max-width: calc(100% - 32px); text-align: center; }
+
+  @keyframes respiro { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  /* =========================================================
+     BRAND VICINO · "la porta accanto" (guida completa in brand/index.html)
+     Notte #26335E primario · Lume #F2B441 solo come luce (mai testo su bianco)
+     Rosmarino #3B7A63 fatto/positivo · Mattone #B1432D solo emergenze
+     ========================================================= */
+  :root {
+    --lume: #F2B441; --lume-chiaro: #FDF0D3;
+    --font-titoli: "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  h1, h2, .titolo-vista, .valore, .pm-ora, .id-nome, .sveglia-ora, #conferma p, #conferma-112 p {
+    font-family: var(--font-titoli); font-weight: 700; letter-spacing: -.01em;
+  }
+  .marchio { font-family: var(--font-titoli); font-size: .85rem; font-weight: 700; color: var(--azzurro); text-transform: lowercase; letter-spacing: 0; }
+  .intestazione { border-top: 0; box-shadow: var(--ombra-1), inset 0 4px 0 var(--lume); }   /* bordo "acceso" */
+  .account { margin: .25rem 0 0; font-size: .75rem; font-weight: 700; color: var(--azzurro); overflow-wrap: anywhere; }
+  .id-testa { background: var(--azzurro); }
+  .tab[aria-current="page"] { box-shadow: inset 0 3px 0 var(--lume); }
+
+  /* Sveglia a tutto schermo: una finestra accesa nella notte */
+  #sveglia {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
+    padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+    text-align: center; background: var(--azzurro-scuro); color: #fff;
+  }
+  .sveglia-anello {
+    width: 6.5rem; height: 6.5rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--lume); color: var(--azzurro-scuro);
+    box-shadow: 0 0 0 .7rem rgba(242, 180, 65, .2), 0 0 0 1.5rem rgba(242, 180, 65, .08);
+    animation: squillo 1.2s ease-in-out infinite;
+  }
+  .sveglia-anello .ic { width: 3.2rem; height: 3.2rem; stroke-width: 2; }
+  .sveglia-ora { margin: 1.2rem 0 0; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  #sveglia h2 { display: block; margin: 0; font-size: 1.45rem; max-width: 20rem; overflow-wrap: break-word; }
+  .sveglia-nota { margin: 0; font-size: 1rem; color: #D6DBEC; max-width: 20rem; }
+  .sveglia-nota:empty { display: none; }
+  #sveglia-fatto {
+    width: 100%; max-width: 20rem; min-height: 4.5rem; margin-top: 1.2rem; border: 0; border-radius: 22px;
+    background: var(--lume); color: var(--azzurro-scuro); font-size: 1.6rem; font-weight: 800;
+  }
+  #sveglia-fatto:active { transform: scale(.97); }
+  #sveglia-fatto:focus-visible { outline-color: #fff; }
+  @keyframes squillo { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 40% { transform: rotate(9deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(4deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== ICONE SVG (disegnate per Vicino) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Simbolo di Vicino: due porte sulla stessa strada, una accesa ("la porta accanto"). Vedi brand/ -->
+  <symbol id="i-logo" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="9" fill="#26335E"/>
+    <path d="M6 25V15.5a4.25 4.25 0 0 1 8.5 0V25z" fill="#F2B441"/>
+    <path d="M18 25V15.5a3.25 3.25 0 0 1 6.5 0V25" fill="none" stroke="#F2B441" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4.5 25.5h23" stroke="#F2B441" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-sole" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 4-5 3 3 5-6"/></symbol>
+  <symbol id="i-salvagente" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+  <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 5.4 5.4l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15.5 15.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-goccia" viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></symbol>
+  <symbol id="i-cuore" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-pressione" viewBox="0 0 24 24"><path d="M4.5 16a7.5 7.5 0 1 1 15 0"/><path d="m12 16 3.5-4.5"/><circle cx="12" cy="16" r="1.2"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="i-passi" viewBox="0 0 24 24"><path d="M8 3.5c1.7 0 2.5 2 2.5 4.5S9.7 12 8.5 12 6 10.5 6 8s.3-4.5 2-4.5z"/><path d="M6.5 14.5h3.5v1.8a1.8 1.8 0 0 1-3.5 0z"/><path d="M16 7.5c1.7 0 2 2 2 4.5s-1.3 4-2.5 4S13.5 14.5 13.5 12s.8-4.5 2.5-4.5z"/><path d="M14 18.5h3.5v1.3a1.8 1.8 0 0 1-3.5 0z"/></symbol>
+  <symbol id="i-orologio" viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6l.8-3h4.4L15 6M9 18l.8 3h4.4L15 18"/><path d="M12 9.5V12l1.6 1"/></symbol>
+  <symbol id="i-scheda" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8.5 15.5s-2.5-1.5-2.5-3.2a1.4 1.4 0 0 1 2.5-.8 1.4 1.4 0 0 1 2.5.8c0 1.7-2.5 3.2-2.5 3.2zM14 10h4M14 14h4"/></symbol>
+  <symbol id="i-matita" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-testo" viewBox="0 0 24 24"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.5h4.2"/></symbol>
+  <symbol id="i-voce" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-scudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
+  <symbol id="i-sveglia" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M4.5 5 7 3M19.5 5 17 3"/></symbol>
+  <symbol id="i-centro" viewBox="0 0 24 24"><path d="M4 20.5V8l8-4.5L20 8v12.5"/><path d="M2.5 20.5h19"/><path d="M12 9v6M9 12h6"/></symbol>
+</svg>
+
+<main id="app">
+
+  <!-- ===================== OGGI ===================== -->
+  <section class="vista" id="vista-oggi" aria-labelledby="saluto">
+    <header class="scheda intestazione">
+      <span class="marchio"><svg aria-hidden="true"><use href="#i-logo"/></svg>Vicino</span>
+      <h1 id="saluto" tabindex="-1">Buongiorno, Maria</h1>
+      <p class="sotto" id="data"></p>
+      <!-- username: gli stessi che vede il familiare (da vicino.js) -->
+      <p class="account" id="account"></p>
+    </header>
+
+    <div class="scheda rassicura" id="rassicura" aria-live="polite"></div>
+
+    <!-- PROMEMORIA scritti da Luca in familiare.html (li riempie lo script in fondo) -->
+    <section class="scheda" id="pm-maria" aria-live="polite"></section>
+
+    <!-- I TUOI VALORI -->
+    <section class="scheda" aria-labelledby="titolo-valori">
+      <h2 id="titolo-valori"><span aria-hidden="true">💗</span> I tuoi valori</h2>
+      <div id="riquadri"></div>
+      <p class="aggiornamento" id="aggiornamento">Ultimo aggiornamento: nessun dato</p>
+      <button id="misura" onclick="misuraOra()">Misura ora</button>
+    </section>
+
+    <div id="messaggio" aria-live="polite" hidden>
+      <span class="emoji" id="messaggio-emoji" aria-hidden="true"></span>
+      <span id="messaggio-testo"></span>
+    </div>
+
+    <button class="grande-btn btn-aiuto-rapido" onclick="vaiA('aiuto')"><svg class="ic" aria-hidden="true"><use href="#i-salvagente"/></svg>Hai bisogno di aiuto?</button>
+
+    <!-- Solo per la presentazione -->
+    <button id="apri-demo" onclick="apriChiudiDemo()">demo</button>
+    <div id="demo" hidden>
+      <button onclick="registraMisura('normale')">Misura normale</button>
+      <button onclick="registraMisura('attenzione')">Misura attenzione</button>
+      <button onclick="registraMisura('critico')">Misura critica</button>
+      <button onclick="azzera()">Azzera dati</button>
+      <button onclick="DatiDemo.carica(); location.reload()">Ricarica dati di esempio</button>
+    </div>
+  </section>
+
+  <!-- ===================== ANDAMENTO ===================== -->
+  <section class="vista" id="vista-andamento" aria-labelledby="t-andamento" hidden>
+    <h1 class="titolo-vista" id="t-andamento" tabindex="-1">Andamento</h1>
+    <p class="sotto" style="margin:-.4rem 0 .7rem">Gli ultimi 7 giorni</p>
+    <div id="andamento-corpo"></div>
+  </section>
+
+  <!-- ===================== AIUTO ===================== -->
+  <section class="vista" id="vista-aiuto" aria-labelledby="t-aiuto" hidden>
+    <h1 class="titolo-vista" id="t-aiuto" tabindex="-1">Aiuto</h1>
+
+    <button id="sos" onclick="chiediConfermaSOS()">🆘 SOS – Chiedi aiuto</button>
+    <!-- Conferma dentro la pagina: nascosta finché non si preme SOS -->
+    <div id="conferma" hidden>
+      <p>Vuoi chiamare aiuto?</p>
+      <div class="scelte">
+        <button id="si" onclick="confermaSOS()">Sì</button>
+        <button id="no" onclick="chiudiConferma()">No</button>
+      </div>
+    </div>
+    <p class="nota">Con SOS avvisi subito <span data-nome="familiare">Luca</span> e il centro medico.</p>
+
+    <h2 style="margin-top:1.2rem">Chiama</h2>
+    <div id="chiamate"></div>
+    <div id="conferma-112" hidden>
+      <p>Chiamare il 112?</p>
+      <p class="nota" style="margin:0 0 .3rem;font-size:.8rem">Il numero per le emergenze</p>
+      <div class="scelte">
+        <a class="grande-btn si" href="tel:112">Chiama</a>
+        <button class="grande-btn no" onclick="chiudi112()">No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROFILO ===================== -->
+  <section class="vista" id="vista-profilo" aria-labelledby="t-profilo" hidden>
+    <h1 class="titolo-vista" id="t-profilo" tabindex="-1">Profilo</h1>
+    <div id="profilo-corpo"></div>
+  </section>
+</main>
+
+<nav class="barra-tab" aria-label="Sezioni">
+  <button class="tab" data-vista="oggi"><svg class="ic" aria-hidden="true"><use href="#i-sole"/></svg>Oggi</button>
+  <button class="tab" data-vista="andamento"><svg class="ic" aria-hidden="true"><use href="#i-grafico"/></svg>Andamento</button>
+  <button class="tab" data-vista="aiuto"><svg class="ic" aria-hidden="true"><use href="#i-salvagente"/></svg>Aiuto</button>
+  <button class="tab" data-vista="profilo"><svg class="ic" aria-hidden="true"><use href="#i-persona"/></svg>Profilo</button>
+</nav>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- SVEGLIA A TUTTO SCHERMO: la apre lo script dei promemoria all'ora giusta -->
+<div id="sveglia" role="alertdialog" aria-modal="true" aria-labelledby="sveglia-titolo" aria-describedby="sveglia-nota" hidden>
+  <div class="sveglia-anello" aria-hidden="true"><svg class="ic"><use href="#i-sveglia"/></svg></div>
+  <p class="sveglia-ora" id="sveglia-ora"></p>
+  <h2 id="sveglia-titolo"></h2>
+  <p class="sveglia-nota" id="sveglia-nota"></p>
+  <button id="sveglia-fatto">Fatto</button>
+</div>
+
+<!-- Chart.js 4.4.1 (licenza MIT) per i grafici: serve internet -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!-- File condiviso dal team: NON modificarlo -->
+<script src="comune.js"></script>
+<!-- Solo su questo computer (non va su GitHub): il numero di Luca per provare "Chiama" -->
+<script>
+  // privato.js esiste solo sul computer di chi presenta (non è su GitHub): lo carico solo in locale,
+  // così online non compare l'errore "file non trovato" nella console
+  if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") document.write('<script src="privato.js"><\/script>');
+</script>
+<!-- Condiviso con familiare.html: profilo, username, parametri e regole della sveglia -->
+<script src="vicino.js"></script>
+<!-- Dati di esempio inventati (Maria, 82 anni): si caricano da soli al primo avvio -->
+<script src="dati-demo.js"></script>
+
+<script>
+  const VERSIONE = "1.0.0";
+  const NOME_OROLOGIO = "Smartwatch";   // nome generico: il regolamento chiede di non usare marchi
+
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function icona(id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  function leggiOggetto(chiave, predefinito) {
+    try { const v = JSON.parse(localStorage.getItem(chiave)); return v && typeof v === "object" && !Array.isArray(v) ? v : predefinito; }
+    catch (e) { return predefinito; }
+  }
+  function telPulito(t) { return String(t || "").replace(/[^\d+]/g, ""); }
+
+  let timerToast = null;
+  function toast(testo) {
+    const el = document.getElementById("toast");
+    el.textContent = testo; el.hidden = false;
+    clearTimeout(timerToast);
+    timerToast = setTimeout(function () { el.hidden = true; }, 3500);
+  }
+
+  // ---------- Impostazioni di Maria (chiave propria) ----------
+  const IMPOSTAZIONI_PREDEFINITE = { testo: "grande", voce: true, suoni: true, ultimaScheda: "oggi" };
+  let impostazioni = Object.assign({}, IMPOSTAZIONI_PREDEFINITE, leggiOggetto("impostazioni_anziano", {}));
+  function salvaImpostazioni() { localStorage.setItem("impostazioni_anziano", JSON.stringify(impostazioni)); }
+  function applicaTesto() { document.documentElement.dataset.testo = impostazioni.testo; }
+  applicaTesto();
+
+  // ---------- Profilo condiviso con familiare.html: sta in vicino.js (una sola fonte) ----------
+  function leggiProfilo() { return Vicino.leggiProfilo(); }
+  function salvaProfilo(p) { Vicino.salvaProfilo(p); }
+  // Nomi delle persone, letti sempre dal profilo: se Luca cambia nome nel profilo, cambia anche qui
+  function fam() { return Vicino.persone().familiare.nome; }
+  function eta(d) {
+    if (!d) return null;
+    const p = d.split("-"), n = new Date(+p[0], +p[1] - 1, +p[2]), o = new Date();
+    let a = o.getFullYear() - n.getFullYear();
+    if (o.getMonth() < n.getMonth() || (o.getMonth() === n.getMonth() && o.getDate() < n.getDate())) a--;
+    return a;
+  }
+
+  // ---------- Navigazione tra le schede ----------
+  const VISTE = ["oggi", "andamento", "aiuto", "profilo"];
+  let vistaCorrente = "oggi";
+  function vaiA(vista, senzaFocus) {
+    if (VISTE.indexOf(vista) === -1) vista = "oggi";
+    vistaCorrente = vista;
+    VISTE.forEach(function (v) { document.getElementById("vista-" + v).hidden = (v !== vista); });
+    document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-current", t.dataset.vista === vista ? "page" : "false"); });
+    impostazioni.ultimaScheda = vista; salvaImpostazioni();
+    window.scrollTo(0, 0);
+    if (vista === "andamento") renderAndamento(true);
+    if (vista === "aiuto") renderChiamate();
+    if (vista === "profilo") renderProfilo();
+    if (!senzaFocus) {
+      const t = document.querySelector("#vista-" + vista + " [tabindex='-1']");
+      if (t) t.focus({ preventScroll: true });
+    }
+  }
+  document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () { vibra(); vaiA(t.dataset.vista); }); });
+
+  // ---------- Intestazione: saluto e data ----------
+  function aggiornaIntestazione() {
+    const adesso = new Date();
+    const sera = adesso.getHours() >= 18;
+    const chi = Vicino.persone(), nome = chi.paziente.nome;
+    document.getElementById("saluto").textContent = (sera ? "Buonasera" : "Buongiorno") + ", " + nome + " " + (sera ? "🌙" : "☀️");
+    document.title = "Vicino – " + nome;
+    // Username uguali a quelli che vede il familiare
+    document.getElementById("account").textContent =
+      Vicino.handle(chi.paziente.username) + " · con " + chi.familiare.nome + " (" + Vicino.handle(chi.familiare.username) + ")";
+    document.querySelectorAll("[data-nome='familiare']").forEach(function (el) { el.textContent = chi.familiare.nome; });
+    const data = adesso.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+    document.getElementById("data").textContent = data.charAt(0).toUpperCase() + data.slice(1);
+  }
+
+  // ---------- Riquadri dei valori ----------
+  const GRAVITA = ["ok", "attenzione", "critico"];
+  // Parametri e stati: gli stessi di familiare.html (definiti una volta sola in vicino.js)
+  const TESTI_STATO = Vicino.TESTI_STATO;
+  const VALORI = Vicino.PARAMETRI.map(function (p) { return { nome: p.chiave, titolo: p.titolo, unita: p.unita, icona: p.icona }; });
+  document.getElementById("riquadri").innerHTML = VALORI.map(function (v) {
+    // nome in alto, poi il numero grande con l'unità, poi le etichette: niente si accavalla anche con il testo grande
+    return '<div class="riquadro" id="box-' + v.nome + '">' +
+      '<div class="icona bg-' + v.nome + '">' + icona(v.icona) + '</div>' +
+      '<div class="testi"><div class="nome">' + v.titolo + '</div>' +
+      '<div><span class="valore" id="val-' + v.nome + '">--</span>' + (v.unita ? ' <span class="unita">' + v.unita + '</span>' : "") + '</div>' +
+      '<span class="etichetta" id="stato-' + v.nome + '">Nessun dato</span><span id="fonte-' + v.nome + '"></span></div></div>';
+  }).join("");
+
+  function peggiore(a, b) { return GRAVITA.indexOf(a) > GRAVITA.indexOf(b) ? a : b; }
+
+  function mostra(nome, testo, stato) {
+    document.getElementById("val-" + nome).textContent = testo;
+    document.getElementById("box-" + nome).className = "riquadro " + stato;
+    const etichetta = document.getElementById("stato-" + nome);
+    etichetta.className = "etichetta " + stato;
+    etichetta.textContent = TESTI_STATO[stato] || "Nessun dato";
+  }
+
+  // La misura arriva dallo smartwatch? (campo facoltativo scritto da chi invia la misura)
+  function daOrologio(m) {
+    const f = [m.fonte, m.origine, m.source, m.dispositivo].filter(Boolean).join(" ").toLowerCase();
+    return /watch|orologio/.test(f);
+  }
+
+  function tempoFa(iso) {
+    const minuti = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+    if (minuti < 1) return "adesso";
+    if (minuti === 1) return "1 minuto fa";
+    if (minuti < 60) return minuti + " minuti fa";
+    return formattaOra(iso);
+  }
+
+  function statiDi(m) {
+    return {
+      glicemia: statoValore("glicemia", m.glicemia),
+      battito: statoValore("battito", m.battito),
+      pressione: peggiore(statoValore("sistolica", m.sistolica), statoValore("diastolica", m.diastolica)),
+      passi: statoValore("passi", m.passi)
+    };
+  }
+
+  // Rilegge l'ultima misura dal browser e ridisegna la pagina
+  let firmaValori = "";
+  function aggiorna() {
+    aggiornaIntestazione();
+    const m = ultimaMisura();
+    const firma = (m ? m.timestamp : "") + "|" + Math.floor(Date.now() / 60000);
+
+    if (!m) {
+      ["glicemia", "battito", "pressione", "passi"].forEach(function (n) { mostra(n, "--", ""); document.getElementById("fonte-" + n).innerHTML = ""; });
+      document.getElementById("aggiornamento").textContent = "Ultimo aggiornamento: nessun dato";
+    } else {
+      const s = statiDi(m);
+      mostra("glicemia", m.glicemia, s.glicemia);
+      mostra("battito", m.battito, s.battito);
+      mostra("pressione", m.sistolica + "/" + m.diastolica, s.pressione);
+      mostra("passi", Number(m.passi).toLocaleString("it-IT"), s.passi);
+      const orologio = daOrologio(m);
+      ["battito", "passi"].forEach(function (n) {
+        document.getElementById("fonte-" + n).innerHTML = orologio
+          ? '<span class="badge-orologio">' + icona("i-orologio") + 'Dati dallo ' + NOME_OROLOGIO.toLowerCase() + '</span>' : "";
+      });
+      document.getElementById("aggiornamento").textContent = "Ultimo aggiornamento: " + tempoFa(m.timestamp);
+    }
+    if (firma !== firmaValori) {
+      firmaValori = firma;
+      renderRassicura(m);
+      if (vistaCorrente === "andamento") renderAndamento();
+    }
+    const firmaProfilo = localStorage.getItem("profilo_paziente") || "";
+    if (firmaProfilo !== aggiorna.profilo) {
+      aggiorna.profilo = firmaProfilo;
+      if (vistaCorrente === "aiuto") renderChiamate();
+      if (vistaCorrente === "profilo" && !inModifica) renderProfilo();
+    }
+  }
+
+  // Messaggio rassicurante in alto
+  function renderRassicura(m) {
+    const box = document.getElementById("rassicura");
+    let tipo = "", emoji = "👋", testo = "Premi «Misura ora» per misurare i tuoi valori.";
+    if (m) {
+      const s = statiDi(m), valori = Object.keys(s).map(function (k) { return s[k]; });
+      if (valori.indexOf("critico") !== -1) { tipo = "critico"; emoji = "🤝"; testo = fam() + " e il centro medico sono stati avvisati. Se non ti senti bene, premi Aiuto."; }
+      else if (valori.indexOf("attenzione") !== -1) { tipo = "attenzione"; emoji = "💬"; testo = "Alcuni valori sono fuori dai limiti. " + fam() + " è stato avvisato."; }
+      else { tipo = "ok"; emoji = "😊"; testo = "Va tutto bene: i tuoi valori sono nei limiti."; }
+    }
+    box.className = "scheda rassicura " + tipo;
+    box.innerHTML = '<span class="emoji" aria-hidden="true">' + emoji + '</span><p>' + esc(testo) + '</p>';
+  }
+
+  // ---------- Messaggi ----------
+  const EMOJI = { ok: "😊", attenzione: "💬", critico: "🤝", sos: "🆘", info: "💬" };
+  function scriviMessaggio(testo, tipo) {
+    const box = document.getElementById("messaggio");
+    box.hidden = !testo;
+    if (!testo) return;
+    box.className = tipo || "info";
+    document.getElementById("messaggio-emoji").textContent = EMOJI[tipo] || EMOJI.info;
+    document.getElementById("messaggio-testo").textContent = testo;
+    parla(testo);
+  }
+
+  // Legge ad alta voce il testo, in italiano (si può spegnere nel Profilo)
+  function parla(testo) {
+    if (!impostazioni.voce || !testo || !("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const frase = new SpeechSynthesisUtterance(testo);
+    frase.lang = "it-IT";
+    frase.rate = 0.9;
+    speechSynthesis.speak(frase);
+  }
+
+  // Vibrazione e suono leggeri (si possono spegnere nel Profilo)
+  function vibra() { if (impostazioni.suoni && navigator.vibrate) navigator.vibrate(30); }
+  let audio = null;
+  document.addEventListener("pointerdown", function () {
+    try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); else if (audio.state === "suspended") audio.resume(); } catch (e) { audio = null; }
+  }, { passive: true });
+  function suono() {
+    if (!impostazioni.suoni || !audio) return;
+    [0, 0.22].forEach(function (rit, i) {
+      const t = audio.currentTime + rit, o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.value = i ? 880 : 660;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.15, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.25);
+    });
+  }
+
+  // Sceglie tipo e frase in base agli avvisi creati da salvaMisura()
+  function esitoPerAvvisi(avvisi) {
+    if (avvisi.some(function (a) { return a.livello === "critico"; })) {
+      return { tipo: "critico", testo: "Abbiamo avvisato " + fam() + " e il centro medico. Se non ti senti bene, premi Aiuto." };
+    }
+    if (avvisi.length > 0) {
+      return { tipo: "attenzione", testo: "Alcuni valori sono fuori dai limiti. Abbiamo avvisato " + fam() + "." };
+    }
+    return { tipo: "ok", testo: "Tutto bene! I tuoi valori sono stati inviati a " + fam() + "." };
+  }
+
+  // ---------- Misure ----------
+  function registraMisura(tipo) {
+    const esito = esitoPerAvvisi(salvaMisura(generaMisuraDemo(tipo)));
+    aggiorna();
+    scriviMessaggio(esito.testo, esito.tipo);
+  }
+
+  // Pulsante "Misura ora": 2 secondi di attesa, poi una misura normale
+  function misuraOra() {
+    vibra();
+    const pulsante = document.getElementById("misura");
+    pulsante.disabled = true;
+    pulsante.textContent = "Misurazione in corso...";
+    scriviMessaggio("");
+    setTimeout(function () {
+      registraMisura("normale");
+      pulsante.disabled = false;
+      pulsante.textContent = "Misura ora";
+    }, 2000);
+  }
+
+  // ---------- Pulsante SOS ----------
+  function chiediConfermaSOS() {
+    vibra();
+    document.getElementById("sos").hidden = true;
+    document.getElementById("conferma").hidden = false;
+    document.getElementById("conferma").scrollIntoView({ behavior: "smooth", block: "center" });
+    document.getElementById("no").focus({ preventScroll: true });
+    parla("Vuoi chiamare aiuto?");
+  }
+  function chiudiConferma() {
+    document.getElementById("conferma").hidden = true;
+    document.getElementById("sos").hidden = false;
+  }
+  function confermaSOS() {
+    vibra();
+    inviaSOS();
+    chiudiConferma();
+    vaiA("oggi", true);
+    scriviMessaggio("Aiuto in arrivo. " + fam() + " e il centro medico sono stati avvisati.", "sos");
+    document.getElementById("messaggio").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  // ---------- Aiuto: chiamate ----------
+  function bottoneChiamata(chi, sotto, tel, colore, idIcona) {
+    const numero = telPulito(tel);
+    const corpo = '<span class="tondo" style="background:' + colore + '">' + icona(idIcona) + '</span><span class="chi">' + esc(chi) +
+      '<small>' + (numero ? esc(sotto) : "Numero da inserire nel Profilo") + '</small></span>';
+    if (numero) return '<a class="grande-btn chiama" href="tel:' + esc(numero) + '" onclick="vibra()">' + corpo + '</a>';
+    return '<button class="grande-btn chiama manca" onclick="mancaNumero()">' + corpo + '</button>';
+  }
+  function mancaNumero() { toast("Chiedi a " + fam() + " di inserire il numero"); parla("Il numero non è ancora stato inserito."); }
+  function renderChiamate() {
+    const p = leggiProfilo();
+    const c = p.contatti[0];
+    document.getElementById("chiamate").innerHTML =
+      (c ? bottoneChiamata("Chiama " + (c.nome || "familiare"), c.relazione || "Familiare", c.telefono, "var(--azzurro)", "i-telefono") : "") +
+      bottoneChiamata("Chiama il medico", p.medico.nome || "Medico di base", p.medico.telefono, "var(--acqua)", "i-centro") +
+      '<button class="grande-btn chiama chiama-112" id="btn-112" onclick="chiedi112()"><span class="tondo" style="background:rgba(255,255,255,.2)">' + icona("i-telefono") +
+      '</span><span class="chi">Chiama il 112<small>Emergenze</small></span></button>';
+  }
+  function chiedi112() {
+    vibra();
+    document.getElementById("btn-112").hidden = true;
+    document.getElementById("conferma-112").hidden = false;
+    document.querySelector("#conferma-112 .no").focus({ preventScroll: true });
+    parla("Chiamare il 112?");
+  }
+  function chiudi112() {
+    document.getElementById("conferma-112").hidden = true;
+    const b = document.getElementById("btn-112"); if (b) b.hidden = false;
+  }
+
+  // ---------- Andamento: ultimi 7 giorni ----------
+  const grafici = {};
+  const FRASI = {
+    glicemia:  { soggetto: "La glicemia" }, battito: { soggetto: "Il battito" },
+    pressione: { soggetto: "La pressione" }, passi: { soggetto: "I passi di oggi" }
+  };
+  function frase(nome, stato) {
+    if (nome === "passi") {
+      if (stato === "ok") return "Oggi ti sei mossa bene: continua così!";
+      return "Oggi hai camminato poco. Quando puoi, fai qualche passo.";
+    }
+    const s = FRASI[nome].soggetto;
+    if (stato === "ok") return s + " è nei limiti indicati dal medico.";
+    if (stato === "attenzione") return s + " è fuori dai limiti: " + fam() + " è stato avvisato.";
+    return s + " è molto fuori dai limiti: " + fam() + " e il centro medico sono stati avvisati.";
+  }
+  function ultimi7Giorni() {
+    const giorni = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i); giorni.push(d); }
+    return giorni;
+  }
+  function mediaDelGiorno(misure, giorno, campo) {
+    const fine = new Date(giorno); fine.setDate(fine.getDate() + 1);
+    const v = misure.filter(function (m) { const t = new Date(m.timestamp); return t >= giorno && t < fine; }).map(function (m) { return m[campo]; });
+    if (!v.length) return null;
+    return campo === "passi" ? Math.max.apply(null, v) : Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length);
+  }
+
+  function renderAndamento() {
+    const misure = leggi("misure");
+    const m = misure[misure.length - 1];
+    const corpo = document.getElementById("andamento-corpo");
+    if (!m) { corpo.innerHTML = '<div class="scheda"><div class="vuoto">Nessuna misura ancora.<br>Premi «Misura ora» nella scheda Oggi.</div></div>'; Object.keys(grafici).forEach(function (k) { grafici[k].destroy(); delete grafici[k]; }); return; }
+    const s = statiDi(m);
+    if (!document.getElementById("g-glicemia")) {
+      corpo.innerHTML = VALORI.map(function (v) {
+        return '<section class="scheda" aria-labelledby="ta-' + v.nome + '"><h2 id="ta-' + v.nome + '"><span class="icona bg-' + v.nome + '" style="width:1.7rem;height:1.7rem">' + icona(v.icona) + '</span>' + (v.nome === "passi" ? "Passi" : v.titolo) + '</h2>' +
+          '<p class="frase" id="f-' + v.nome + '"></p><span class="etichetta" id="e-' + v.nome + '"></span>' +
+          '<div class="grafico"><canvas id="g-' + v.nome + '" role="img" aria-label="' + v.titolo + ', media di ogni giorno degli ultimi 7 giorni"></canvas></div></section>';
+      }).join("");
+    }
+    VALORI.forEach(function (v) {
+      document.getElementById("f-" + v.nome).textContent = frase(v.nome, s[v.nome]);
+      const e = document.getElementById("e-" + v.nome);
+      e.className = "etichetta " + s[v.nome]; e.textContent = TESTI_STATO[s[v.nome]];
+    });
+    if (typeof Chart === "undefined") {
+      document.querySelectorAll("#andamento-corpo .grafico").forEach(function (g) { g.innerHTML = '<div class="vuoto">Il grafico ha bisogno di internet.</div>'; });
+      return;
+    }
+    const giorni = ultimi7Giorni();
+    const etichette = giorni.map(function (d) { const t = d.toLocaleDateString("it-IT", { weekday: "short" }); return t.charAt(0).toUpperCase() + t.slice(1, 3); });
+    const stileRad = getComputedStyle(document.documentElement);
+    const col = function (n) { return stileRad.getPropertyValue(n).trim(); };
+    const dimensione = parseFloat(stileRad.fontSize) * 0.6;
+    VALORI.forEach(function (v) {
+      const campi = v.nome === "pressione" ? ["sistolica", "diastolica"] : [v.nome];
+      const datasets = campi.map(function (c, i) {
+        return {
+          label: c, data: giorni.map(function (g) { return mediaDelGiorno(misure, g, c); }),
+          borderColor: i ? col("--acqua") : col("--azzurro"), backgroundColor: i ? col("--acqua") : col("--azzurro"),
+          borderWidth: 3, tension: .3, spanGaps: true, pointRadius: 5, pointBorderWidth: 0
+        };
+      });
+      if (grafici[v.nome]) { grafici[v.nome].data.datasets = datasets; grafici[v.nome].update("none"); return; }
+      grafici[v.nome] = new Chart(document.getElementById("g-" + v.nome), {
+        type: v.nome === "passi" ? "bar" : "line",
+        data: { labels: etichette, datasets: v.nome === "passi" ? datasets.map(function (d) { return Object.assign(d, { borderRadius: 8, borderWidth: 0 }); }) : datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: false,
+          plugins: { legend: { display: false }, tooltip: { bodyFont: { size: dimensione }, titleFont: { size: dimensione } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: col("--testo-2"), font: { size: dimensione, weight: "bold" }, maxRotation: 0, autoSkip: true } },
+            y: { grid: { color: "#EEEFF4" }, ticks: { color: col("--testo-2"), font: { size: dimensione }, maxTicksLimit: 4 }, grace: "10%" }
+          }
+        }
+      });
+    });
+    if (VALORI.some(function (v) { return v.nome === "pressione"; })) {
+      const tit = document.getElementById("ta-pressione");
+      if (tit && !document.getElementById("leg-pressione")) tit.insertAdjacentHTML("afterend", '<p class="sotto" id="leg-pressione" style="font-size:.75rem;margin:-.3rem 0 .3rem">Linea azzurra: massima · verde acqua: minima</p>');
+    }
+  }
+
+  // ---------- Profilo: scheda medica e impostazioni ----------
+  let inModifica = false;
+  function rigaId(etichetta, valore) { return '<div class="id-riga"><span>' + etichetta + '</span><b>' + (valore ? esc(valore) : "—") + '</b></div>'; }
+  function rigaInterruttore(chiave, idIcona, colore, titolo, sotto) {
+    return '<label class="riga" style="cursor:pointer"><span class="tondo-icona" style="background:' + colore + '">' + icona(idIcona) + '</span>' +
+      '<span class="riga-testo"><b>' + titolo + '</b><small>' + sotto + '</small></span>' +
+      '<input type="checkbox" class="interruttore" role="switch" data-imposta="' + chiave + '"' + (impostazioni[chiave] ? " checked" : "") + '></label>';
+  }
+  function statoOrologio() {
+    const l = leggi("misure").filter(daOrologio), u = l[l.length - 1];
+    if (!u) return { collegato: false, testo: "In attesa di dati" };
+    const min = (Date.now() - new Date(u.timestamp).getTime()) / 60000;
+    return { collegato: min < 60, testo: "Ultima sincronizzazione " + tempoFa(u.timestamp) };
+  }
+
+  function renderProfilo() {
+    const p = leggiProfilo(), chi = Vicino.persone(), corpo = document.getElementById("profilo-corpo");
+    if (inModifica) { corpo.innerHTML = moduloProfilo(p); montaModulo(); return; }
+    const anni = eta(p.dataNascita), o = statoOrologio();
+    const nascita = p.dataNascita ? p.dataNascita.split("-").reverse().join("/") : "";
+    const contatti = p.contatti.filter(function (c) { return c.nome || c.telefono; })
+      .map(function (c) { return c.nome + (c.relazione ? " (" + c.relazione + ")" : "") + (c.telefono ? " · " + c.telefono : ""); }).join("\n");
+    corpo.innerHTML =
+      '<section class="scheda id-medico" aria-labelledby="id-titolo">' +
+        '<div class="id-testa">' + icona("i-scheda") + '<b id="id-titolo">Scheda medica</b>' + (p.esempio ? '<span class="id-esempio">Dati di esempio</span>' : "") + '</div>' +
+        '<div class="id-nome">' + esc([p.nome, p.cognome].filter(Boolean).join(" ")) + '</div>' +
+        rigaId("Età", anni !== null ? anni + " anni" + (nascita ? " · nata il " + nascita : "") : "") +
+        rigaId("Gruppo sanguigno", p.gruppo) +
+        rigaId("Allergie", p.allergie) +
+        rigaId("Condizioni note", p.condizioni) +
+        rigaId("Farmaci (come prescritti dal medico)", p.farmaci) +
+        rigaId("Note", p.note) +
+        '<div class="id-riga"><span>Contatti di emergenza</span><b style="white-space:pre-line">' + (contatti ? esc(contatti) : "—") + '</b></div>' +
+        rigaId("Medico di base", [p.medico.nome, p.medico.telefono].filter(Boolean).join(" · ")) +
+        '<div class="id-nota">Da mostrare a chi ti soccorre. Vicino non suggerisce né modifica farmaci o cure.</div>' +
+      '</section>' +
+      '<button class="grande-btn" style="background:var(--azzurro-chiaro);color:var(--azzurro-scuro)" onclick="modificaProfilo()">' + icona("i-matita") + 'Modifica scheda</button>' +
+
+      // Account: gli stessi username che vede il familiare nella sua app
+      '<p class="gruppo-titolo">Il tuo account</p>' +
+      '<div class="gruppo">' +
+        '<div class="riga"><span class="tondo-icona" style="background:var(--azzurro)">' + icona("i-persona") + '</span>' +
+          '<span class="riga-testo"><b>' + esc(chi.paziente.nome) + '</b><small>' + esc(Vicino.handle(chi.paziente.username)) + ' · sei tu</small></span></div>' +
+        '<div class="riga"><span class="tondo-icona" style="background:var(--acqua)">' + icona("i-persona") + '</span>' +
+          '<span class="riga-testo"><b>' + esc(chi.familiare.nome) + '</b><small>' + esc(Vicino.handle(chi.familiare.username)) + ' · ' + esc(chi.familiare.relazione) + '</small></span>' +
+          '<span class="pill acqua">Collegato</span></div>' +
+        '<div class="riga"><span class="tondo-icona" style="background:var(--testo-2)">' + icona("i-scudo") + '</span>' +
+          '<span class="riga-testo"><b>Codice famiglia</b><small>' + esc(chi.codice) + '</small></span></div>' +
+      '</div>' +
+
+      '<p class="gruppo-titolo">Dimensione del testo</p>' +
+      '<div class="gruppo"><div class="dimensioni" role="group" aria-label="Dimensione del testo">' +
+        [["normale", "Normale", "18px"], ["grande", "Grande", "22px"], ["molto-grande", "Molto grande", "26px"]].map(function (d) {
+          return '<button data-testo="' + d[0] + '" aria-pressed="' + (impostazioni.testo === d[0]) + '" style="font-size:' + d[2] + '">' + d[1] + '</button>';
+        }).join("") + '</div></div>' +
+
+      '<p class="gruppo-titolo">Impostazioni</p>' +
+      '<div class="gruppo">' +
+        rigaInterruttore("voce", "i-voce", "var(--azzurro)", "Lettura vocale", "Leggo ad alta voce i messaggi") +
+        rigaInterruttore("suoni", "i-campana", "var(--corallo-scuro)", "Suoni e vibrazione", "Per i promemoria e i pulsanti") +
+      '</div>' +
+
+      '<p class="gruppo-titolo">Dispositivi collegati</p>' +
+      '<div class="gruppo"><div class="riga"><span class="tondo-icona" style="background:var(--testo)">' + icona("i-orologio") + '</span>' +
+        '<span class="riga-testo"><b>' + NOME_OROLOGIO + '</b><small>Battito e passi · ' + esc(o.testo) + '</small></span>' +
+        '<span class="pill ' + (o.collegato ? "acqua" : "") + '">' + (o.collegato ? "Collegato" : "Non collegato") + '</span></div>' +
+        '<div class="riga"><span class="tondo-icona" style="background:var(--testo-2)">' + icona("i-goccia") + '</span>' +
+        '<span class="riga-testo"><b>Glicemia e pressione</b><small>Simulate nel prototipo</small></span></div></div>' +
+
+      '<p class="gruppo-titolo">Privacy</p>' +
+      '<div class="gruppo testo-info"><p>I tuoi dati restano su questo dispositivo. Li vedono solo ' + esc(fam()) + ' e, per gli avvisi importanti, il centro medico.</p>' +
+        '<p>Nel prototipo tutti i dati sono inventati.</p></div>' +
+
+      '<p class="gruppo-titolo">Informazioni</p>' +
+      '<div class="gruppo testo-info"><p><b>Vicino</b> · versione ' + VERSIONE + ' (prototipo)</p>' +
+        '<p>Prototipo dimostrativo: non è un dispositivo medico e non sostituisce il medico. In caso di emergenza chiama il 112.</p>' +
+        '<p>© 2026 Team Vicino · Codice: PolyForm Noncommercial 1.0.0 · Testi: CC BY-NC 4.0 · Grafici: Chart.js (licenza MIT)</p></div>' +
+      '<p class="piede"><svg style="width:40px;height:40px" aria-hidden="true"><use href="#i-logo"/></svg></p>';
+  }
+
+  document.getElementById("profilo-corpo").addEventListener("click", function (e) {
+    const b = e.target.closest(".dimensioni button[data-testo]");   // solo i 3 pulsanti (anche <html> ha data-testo)
+    if (!b) return;
+    vibra();
+    impostazioni.testo = b.dataset.testo; salvaImpostazioni(); applicaTesto(); renderProfilo();
+    Object.keys(grafici).forEach(function (k) { grafici[k].destroy(); delete grafici[k]; });
+    document.getElementById("andamento-corpo").innerHTML = "";
+    toast("Dimensione del testo: " + b.textContent);
+  });
+  document.getElementById("profilo-corpo").addEventListener("change", function (e) {
+    const t = e.target.closest("[data-imposta]");
+    if (!t) return;
+    impostazioni[t.dataset.imposta] = t.checked; salvaImpostazioni();
+    toast((t.checked ? "Attivato: " : "Disattivato: ") + t.closest(".riga").querySelector("b").textContent);
+  });
+
+  const GRUPPI = ["Non indicato", "0+", "0-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
+  function moduloProfilo(p) {
+    const campo = function (id, et, val, tipo, extra) { return '<label for="' + id + '">' + et + '</label><input id="' + id + '" type="' + (tipo || "text") + '" value="' + esc(val || "") + '" ' + (extra || "") + '>'; };
+    const area = function (id, et, val) { return '<label for="' + id + '">' + et + '</label><textarea id="' + id + '" maxlength="300">' + esc(val || "") + '</textarea>'; };
+    return '<form class="scheda modulo-profilo" id="form-profilo" novalidate><h2>Modifica scheda medica</h2>' +
+      campo("mp-nome", "Nome", p.nome, "text", 'maxlength="40" autocomplete="off"') +
+      campo("mp-cognome", "Cognome", p.cognome, "text", 'maxlength="40" autocomplete="off"') +
+      campo("mp-nascita", "Data di nascita", p.dataNascita, "date") +
+      '<label for="mp-gruppo">Gruppo sanguigno</label><select id="mp-gruppo">' + GRUPPI.map(function (g) { return '<option' + (g === p.gruppo ? " selected" : "") + '>' + g + '</option>'; }).join("") + '</select>' +
+      area("mp-allergie", "Allergie", p.allergie) +
+      area("mp-condizioni", "Condizioni note", p.condizioni) +
+      area("mp-farmaci", "Farmaci (come prescritti dal medico)", p.farmaci) +
+      '<p class="aiuto-campo">Vicino non suggerisce né modifica farmaci o dosi.</p>' +
+      area("mp-note", "Note", p.note) +
+      campo("mp-c-nome", "Contatto di emergenza: nome", p.contatti[0] ? p.contatti[0].nome : "", "text", 'maxlength="40"') +
+      campo("mp-c-tel", "Contatto di emergenza: telefono", p.contatti[0] ? p.contatti[0].telefono : "", "tel", 'inputmode="tel" maxlength="20"') +
+      campo("mp-m-nome", "Medico di base: nome", p.medico.nome, "text", 'maxlength="60"') +
+      campo("mp-m-tel", "Medico di base: telefono", p.medico.telefono, "tel", 'inputmode="tel" maxlength="20"') +
+      '<button type="submit" class="grande-btn" style="background:var(--azzurro);color:#fff">Salva</button>' +
+      '<button type="button" class="grande-btn" style="background:var(--azzurro-chiaro);color:var(--testo)" onclick="annullaModifica()">Annulla</button></form>';
+  }
+  function modificaProfilo() { inModifica = true; renderProfilo(); document.getElementById("mp-nome").focus(); }
+  function annullaModifica() { inModifica = false; renderProfilo(); window.scrollTo(0, 0); }
+  function montaModulo() {
+    document.getElementById("form-profilo").onsubmit = function (e) {
+      e.preventDefault();
+      const val = function (id) { return document.getElementById(id).value.trim(); };
+      const p = leggiProfilo();
+      p.nome = val("mp-nome") || p.nome; p.cognome = val("mp-cognome"); p.dataNascita = document.getElementById("mp-nascita").value;
+      p.gruppo = document.getElementById("mp-gruppo").value; p.allergie = val("mp-allergie"); p.condizioni = val("mp-condizioni");
+      p.farmaci = val("mp-farmaci"); p.note = val("mp-note");
+      const primo = Object.assign({ relazione: "" }, p.contatti[0] || {}, { nome: val("mp-c-nome"), telefono: val("mp-c-tel") });
+      p.contatti = [primo].concat(p.contatti.slice(1));
+      p.medico = { nome: val("mp-m-nome"), telefono: val("mp-m-tel") };
+      salvaProfilo(p);
+      inModifica = false; renderProfilo(); window.scrollTo(0, 0);
+      toast("Scheda salvata"); parla("Scheda salvata.");
+    };
+  }
+
+  // ---------- Pannello demo ----------
+  function apriChiudiDemo() {
+    const pannello = document.getElementById("demo");
+    pannello.hidden = !pannello.hidden;
+    if (!pannello.hidden) pannello.scrollIntoView({ behavior: "smooth", block: "end" });
+  }
+  // Cancella misure e allarmi (anche per le pagine di Luca e dell'ente)
+  function azzera() {
+    resetDati();
+    aggiorna();
+    scriviMessaggio("");
+  }
+
+  // ---------- Avvio e sincronizzazione con le altre pagine ----------
+  vaiA(VISTE.indexOf(location.hash.slice(1)) !== -1 ? location.hash.slice(1) : impostazioni.ultimaScheda, true);
+  aggiorna();
+  setInterval(aggiorna, 2000);                     // rilegge ogni 2 secondi
+  window.addEventListener("storage", aggiorna);    // e subito quando un'altra scheda cambia i dati
+</script>
+
+<!-- ---------- Promemoria di Luca: legge localStorage["promemoria"], scrive solo il campo "fatti" ---------- -->
+<script>
+(function () {   // tutto chiuso qui dentro: nessun nome va in conflitto con comune.js o con lo script sopra
+  var CHIAVE = "promemoria";
+  var ICONE = { sveglia: "⏰", medicina: "💊", visita: "🩺", pasto: "🍽️", acqua: "💧", attivita: "🚶", altro: "📌" };
+
+  function due(n) { return (n < 10 ? "0" : "") + n; }
+  function oggi() { var d = new Date(); return d.getFullYear() + "-" + due(d.getMonth() + 1) + "-" + due(d.getDate()); }
+  function oraAdesso() { var d = new Date(); return due(d.getHours()) + ":" + due(d.getMinutes()); }
+  function giornoSettimana(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
+
+  function leggiTutti() {
+    try { var lista = JSON.parse(localStorage.getItem(CHIAVE) || "[]"); return Array.isArray(lista) ? lista : []; }
+    catch (e) { return []; }
+  }
+
+  function vale(p, g) {
+    if (g < p.data) return false;
+    if (p.fine && g > p.fine) return false;
+    if (p.ripeti === "mai") return g === p.data;
+    if (p.ripeti === "ogni-giorno") return true;
+    if (p.ripeti === "settimana") return (p.giorni || []).indexOf(giornoSettimana(g)) !== -1;
+    return false;
+  }
+
+  var appenaFatto = null;
+  function segnaFatto(id) {
+    Vicino.modificaPromemoria(id, function (p) { p.fatti = p.fatti || {}; p.fatti[oggi()] = new Date().toISOString(); });
+    appenaFatto = id;
+    vibra();
+    parla("Fatto! " + fam() + " lo vedrà.");
+    disegna();
+  }
+
+  // ---------- SVEGLIA A TUTTO SCHERMO ----------
+  // All'ora di ogni promemoria (anche il tipo "Sveglia") lo schermo diventa una sveglia:
+  // suono + voce + vibrazione ripetuti finché Maria non risponde, per al massimo 30 minuti.
+  var aperta = null;       // sveglia sullo schermo: { id, chiave }
+  var chiuse = {};         // sveglie già chiuse oggi (id + giorno)
+  var ripeti = null;
+
+  function squilla(frase) {
+    suono();
+    // Chrome permette la vibrazione solo dopo che la persona ha toccato la pagina almeno una volta
+    var toccata = !navigator.userActivation || navigator.userActivation.hasBeenActive;
+    if (impostazioni.suoni && navigator.vibrate && toccata) navigator.vibrate([400, 200, 400]);
+    parla(frase);
+  }
+
+  function apriSveglia(p) {
+    var g = oggi();
+    aperta = { id: p.id, chiave: p.id + g };
+    document.getElementById("sveglia-ora").textContent = p.ora;
+    document.getElementById("sveglia-titolo").textContent = (ICONE[p.tipo] || "📌") + " " + p.titolo;
+    document.getElementById("sveglia-nota").textContent = p.note || "";
+    document.getElementById("sveglia-fatto").textContent = p.conferma ? "Fatto" : "Ho capito";
+    document.getElementById("sveglia").hidden = false;
+    document.getElementById("sveglia-fatto").focus({ preventScroll: true });
+
+    // Il familiare vede "Sta suonando"
+    Vicino.modificaPromemoria(p.id, function (x) {
+      x.suonati = x.suonati || {};
+      x.suonati[g] = x.suonati[g] || new Date().toISOString();
+    });
+
+    var frase = "Sono le " + p.ora + ". " + p.titolo + ".";
+    squilla(frase);
+    clearInterval(ripeti);
+    ripeti = setInterval(function () { squilla(frase); }, 15000);
+  }
+
+  function chiudiSveglia() {
+    if (!aperta) return;
+    chiuse[aperta.chiave] = true;
+    aperta = null;
+    clearInterval(ripeti);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    document.getElementById("sveglia").hidden = true;
+  }
+
+  function controllaSveglie() {
+    var g = oggi(), ora = new Date(), m = ora.getHours() * 60 + ora.getMinutes();
+    var daFare = leggiTutti()
+      .filter(function (p) { return vale(p, g) && !(p.fatti && p.fatti[g]); })
+      .sort(function (a, b) { return a.ora < b.ora ? -1 : 1; });
+
+    if (aperta) {
+      // Confermata altrove, cancellata dal familiare o scaduta: la tolgo dallo schermo
+      var ancora = daFare.filter(function (p) { return p.id === aperta.id; })[0];
+      if (ancora && m - Vicino.minuti(ancora.ora) < Vicino.MINUTI_CONFERMA) return;
+      chiudiSveglia();
+    }
+    for (var i = 0; i < daFare.length; i++) {
+      var diff = m - Vicino.minuti(daFare[i].ora);
+      if (diff >= 0 && diff < Vicino.MINUTI_CONFERMA && !chiuse[daFare[i].id + g]) return apriSveglia(daFare[i]);
+    }
+  }
+
+  document.getElementById("sveglia-fatto").addEventListener("click", function () {
+    if (!aperta) return;
+    var id = aperta.id;
+    var p = leggiTutti().filter(function (x) { return x.id === id; })[0];
+    chiudiSveglia();
+    if (p && p.conferma) segnaFatto(id);   // scrive "fatti" e dice "Fatto! ... lo vedrà."
+  });
+
+  var ultimaFirma = "";
+  function disegna() {
+    controllaSveglie();   // ogni 2 secondi e a ogni cambiamento
+    var g = oggi(), adesso = oraAdesso();
+    var firma = (localStorage.getItem(CHIAVE) || "") + g + adesso;
+    if (firma === ultimaFirma) return;
+    ultimaFirma = firma;
+
+    var diOggi = leggiTutti()
+      .filter(function (p) { return vale(p, g); })
+      .sort(function (a, b) { return a.ora < b.ora ? -1 : 1; });
+
+    var titolo = '<h2><span aria-hidden="true">📋</span> Promemoria di oggi</h2>';
+    var box = document.getElementById("pm-maria");
+    if (!diOggi.length) { box.innerHTML = titolo + "<p>Oggi non ci sono promemoria. 🌼</p>"; return; }
+
+    box.innerHTML = titolo + diOggi.map(function (p) {
+      var fatto = p.fatti && p.fatti[g];
+      var eOra = !fatto && p.ora <= adesso;
+      var destra = fatto ? '<span class="pm-ok">✓ Fatto</span>'
+                 : (p.conferma ? '<button class="pm-fatto" data-id="' + esc(p.id) + '">Fatto</button>' : "");
+      return '<div class="pm-voce' + (fatto ? " fatto" : "") + (eOra ? " ora-di-farlo" : "") + (p.id === appenaFatto ? " appena-fatto" : "") + '">' +
+               '<div class="pm-ora">' + esc(p.ora) + "</div>" +
+               '<div class="pm-testo">' + (ICONE[p.tipo] || "📌") + " " + esc(p.titolo) +
+                 (p.note ? '<span class="pm-note">' + esc(p.note) + "</span>" : "") +
+                 (eOra ? '<span class="pm-avviso">È ora!</span>' : "") +
+               "</div>" + destra +
+             "</div>";
+    }).join("");
+    appenaFatto = null;
+  }
+
+  document.getElementById("pm-maria").addEventListener("click", function (e) {
+    var b = e.target.closest(".pm-fatto");
+    if (b) segnaFatto(b.dataset.id);
+  });
+
+  disegna();
+  setInterval(disegna, 2000);
+  window.addEventListener("storage", disegna);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vicino · Brand identity</title>
+<style>
+  /* Guida del marchio Vicino. Stessi valori usati in anziano.html e familiare.html. */
+  :root {
+    --notte: #26335E; --notte-scuro: #1A2447; --notte-chiaro: #E7EAF4;
+    --lume: #F2B441; --lume-chiaro: #FDF0D3;
+    --rosmarino: #3B7A63; --rosmarino-chiaro: #E1F0E9;
+    --mattone: #B1432D; --mattone-chiaro: #FBE5DF;
+    --calce: #F5F5F8; --bianco: #FFFFFF;
+    --inchiostro: #1C2238; --inchiostro-2: #565C74; --bordo: #E2E4EC;
+    --titoli: "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+    --testo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--calce); color: var(--inchiostro); font: 17px/1.55 var(--testo); }
+  h1, h2, h3 { font-family: var(--titoli); letter-spacing: -.01em; margin: 0; }
+  h2 { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+  h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+  p { margin: 0 0 12px; max-width: 66ch; }
+  .muto { color: var(--inchiostro-2); }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 24px 80px; }
+  section { padding: 56px 0 8px; }
+  .griglia { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 20px; }
+  .carta { background: var(--bianco); border: 1px solid var(--bordo); border-radius: 20px; padding: 20px; }
+
+  /* ---------- Apertura: la finestra accesa ---------- */
+  .apertura { background: var(--notte-scuro); color: #fff; }
+  .apertura-dentro { max-width: 1040px; margin: 0 auto; padding: 72px 24px 64px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+  .apertura svg.simbolo { width: 132px; height: 132px; filter: drop-shadow(0 0 40px rgba(242, 180, 65, .35)); }
+  .parola { font-family: var(--titoli); font-weight: 700; font-size: clamp(64px, 12vw, 132px); line-height: .9; letter-spacing: -.03em; margin: 18px 0 14px; }
+  .motto { font-family: var(--titoli); font-size: 26px; color: var(--lume); margin: 0; }
+  .apertura p.muto { color: #C6CCE2; margin-top: 18px; }
+  @media (min-width: 820px) { .apertura-dentro { grid-template-columns: 1.2fr 1fr; } }
+  .porte-grandi { justify-self: center; width: min(360px, 80vw); }
+
+  /* ---------- Simbolo ---------- */
+  .varianti .carta { display: grid; place-items: center; min-height: 170px; gap: 10px; text-align: center; font-size: 14px; }
+  .varianti svg { width: 72px; height: 72px; }
+  .su-notte { background: var(--notte); color: #D6DBEC; border-color: var(--notte); }
+  .orizzontale { display: flex; align-items: center; gap: 12px; font-family: var(--titoli); font-weight: 700; font-size: 34px; color: var(--notte); letter-spacing: -.02em; }
+  .orizzontale svg { width: 48px; height: 48px; }
+  .regole li { margin-bottom: 6px; }
+
+  /* ---------- Colori ---------- */
+  .colore { border-radius: 20px; overflow: hidden; background: var(--bianco); border: 1px solid var(--bordo); }
+  .colore .campione { height: 112px; display: flex; align-items: flex-end; padding: 12px 14px; font-family: var(--titoli); font-weight: 700; font-size: 20px; }
+  .colore .info { padding: 12px 14px 14px; font-size: 14px; }
+  .colore code { font-size: 14px; font-weight: 700; color: var(--inchiostro); }
+  .stati { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  /* ---------- Caratteri ---------- */
+  .scala div { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--bordo); }
+  .scala span.et { width: 150px; flex: none; font-size: 13px; color: var(--inchiostro-2); }
+
+  /* ---------- Voce ---------- */
+  .voce { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+  @media (min-width: 720px) { .voce { grid-template-columns: 1fr 1fr; } }
+  .si, .no { border-radius: 16px; padding: 14px 16px; font-size: 16px; }
+  .si { background: var(--rosmarino-chiaro); }
+  .no { background: var(--mattone-chiaro); }
+  .si b, .no b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .si b { color: var(--rosmarino); } .no b { color: var(--mattone); }
+
+  /* ---------- Componenti ---------- */
+  .bottoni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 16px; border: 0; font: 700 17px var(--testo); color: #fff; }
+  .telefono { width: 260px; border-radius: 34px; background: var(--notte-scuro); color: #fff; padding: 36px 22px 26px; text-align: center; margin: 8px auto 0; box-shadow: 0 20px 50px rgba(28, 34, 56, .25); }
+  .telefono .anello { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; background: var(--lume); box-shadow: 0 0 0 10px rgba(242, 180, 65, .2), 0 0 0 22px rgba(242, 180, 65, .08); }
+  .telefono .ora { font-family: var(--titoli); font-weight: 700; font-size: 44px; margin: 22px 0 2px; }
+  .telefono .cosa { font-family: var(--titoli); font-weight: 700; font-size: 19px; margin: 0 0 18px; }
+  .telefono .fatto { display: block; border-radius: 18px; background: var(--lume); color: var(--notte-scuro); font: 800 22px var(--testo); padding: 16px; }
+
+  footer { border-top: 1px solid var(--bordo); margin-top: 56px; padding-top: 20px; font-size: 14px; color: var(--inchiostro-2); }
+</style>
+</head>
+<body>
+
+<!-- simbolo riutilizzato in tutta la pagina -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="simbolo" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="9" fill="#26335E"/>
+    <path d="M6 25V15.5a4.25 4.25 0 0 1 8.5 0V25z" fill="#F2B441"/>
+    <path d="M18 25V15.5a3.25 3.25 0 0 1 6.5 0V25" fill="none" stroke="#F2B441" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4.5 25.5h23" stroke="#F2B441" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <!-- versione su sfondo chiaro: porte color notte, una accesa di lume -->
+  <symbol id="simbolo-chiaro" viewBox="0 0 32 32">
+    <path d="M6 25V15.5a4.25 4.25 0 0 1 8.5 0V25z" fill="#F2B441"/>
+    <path d="M18 25V15.5a3.25 3.25 0 0 1 6.5 0V25" fill="none" stroke="#26335E" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4.5 25.5h23" stroke="#26335E" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="simbolo-mono" viewBox="0 0 32 32">
+    <path d="M6 25V15.5a4.25 4.25 0 0 1 8.5 0V25z" fill="currentColor"/>
+    <path d="M18 25V15.5a3.25 3.25 0 0 1 6.5 0V25" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4.5 25.5h23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="apertura">
+  <div class="apertura-dentro">
+    <div>
+      <svg class="simbolo" aria-hidden="true"><use href="#simbolo"/></svg>
+      <h1 class="parola">vicino</h1>
+      <p class="motto">Sempre la porta accanto.</p>
+      <p class="muto">Vicino collega chi vive da solo con chi gli vuole bene. Anche quando la famiglia abita lontano,
+        è come avere qualcuno nella porta accanto: presente, discreto, pronto se serve.</p>
+    </div>
+    <!-- la scena del marchio: una strada di sera, una finestra accesa -->
+    <svg class="porte-grandi" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M10 70V36a14 14 0 0 1 28 0v34z" fill="#F2B441"/>
+      <path d="M48 70V36a14 14 0 0 1 28 0v34" fill="none" stroke="#F2B441" stroke-width="3" stroke-linejoin="round" opacity=".9"/>
+      <path d="M86 70V36a14 14 0 0 1 28 0v34" fill="none" stroke="#F2B441" stroke-width="3" stroke-linejoin="round" opacity=".35"/>
+      <path d="M4 71.5h112" stroke="#F2B441" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2>L'idea</h2>
+    <p>In un quartiere ci si accorge l'uno dell'altro: una finestra che si accende, una porta che si apre al mattino.
+      Il simbolo di Vicino sono <b>due porte sulla stessa strada</b>. Una è accesa: c'è qualcuno. L'altra è la tua.</p>
+    <p class="muto">Il marchio non usa cuori, croci o battiti: Vicino non è un servizio medico, è una vicinanza.</p>
+  </section>
+
+  <section>
+    <h2>Il simbolo e il logo</h2>
+    <div class="griglia varianti">
+      <div class="carta su-notte"><svg aria-hidden="true"><use href="#simbolo"/></svg>Icona dell'app<br>(principale)</div>
+      <div class="carta"><svg aria-hidden="true"><use href="#simbolo-chiaro"/></svg>Su sfondo chiaro</div>
+      <div class="carta" style="color:var(--inchiostro)"><svg aria-hidden="true"><use href="#simbolo-mono"/></svg>Un solo colore<br>(stampa, fax, timbri)</div>
+      <div class="carta"><div class="orizzontale"><svg aria-hidden="true"><use href="#simbolo"/></svg>vicino</div>Logo orizzontale</div>
+    </div>
+    <div class="griglia regole">
+      <div class="carta"><h3>Sempre</h3><ul>
+        <li>Scritta <b>vicino</b> tutta in minuscolo, in Avenir Next Bold.</li>
+        <li>Spazio libero intorno al simbolo: almeno un quarto della sua larghezza.</li>
+        <li>Dimensione minima: 24 px sullo schermo, 8 mm in stampa.</li></ul></div>
+      <div class="carta"><h3>Mai</h3><ul>
+        <li>Ruotare, deformare o aggiungere ombre al simbolo.</li>
+        <li>Cambiare i colori o accendere tutte e due le porte.</li>
+        <li>Mettere il simbolo su foto o sfondi colorati diversi da Notte e Calce.</li></ul></div>
+      <div class="carta"><h3>File</h3><p class="muto" style="margin:0">In questa cartella: <code>vicino-simbolo.svg</code> (icona) e <code>vicino-logo.svg</code> (orizzontale).
+        Nelle app il simbolo è <code>#i-logo</code>.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Colori: "Sera di quartiere"</h2>
+    <p class="muto">Il cielo di sera, una finestra accesa, il verde dei balconi, i mattoni delle case. Contrasti verificati con il testo indicato (livello AA o superiore).</p>
+    <div class="griglia">
+      <div class="colore"><div class="campione" style="background:var(--notte);color:#fff">Notte</div>
+        <div class="info"><code>#26335E</code><br>Colore principale: pulsanti, titoli, marchio.<br><span class="muto">Testo bianco 12,3 : 1</span></div></div>
+      <div class="colore"><div class="campione" style="background:var(--lume);color:var(--notte-scuro)">Lume</div>
+        <div class="info"><code>#F2B441</code><br>La luce. Solo accenti: porta accesa, sveglia, scheda attiva. Mai come testo su bianco.<br><span class="muto">Testo Notte 6,6 : 1</span></div></div>
+      <div class="colore"><div class="campione" style="background:var(--rosmarino);color:#fff">Rosmarino</div>
+        <div class="info"><code>#3B7A63</code><br>Fatto, confermato, tutto a posto.<br><span class="muto">Testo bianco 5,0 : 1</span></div></div>
+      <div class="colore"><div class="campione" style="background:var(--mattone);color:#fff">Mattone</div>
+        <div class="info"><code>#B1432D</code><br>Solo emergenze: SOS, 112, valori critici.<br><span class="muto">Testo bianco 5,7 : 1</span></div></div>
+      <div class="colore"><div class="campione" style="background:var(--calce);color:var(--inchiostro);border-bottom:1px solid var(--bordo)">Calce</div>
+        <div class="info"><code>#F5F5F8</code><br>Sfondo delle app. Il testo è Inchiostro <code>#1C2238</code>.<br><span class="muto">Testo Inchiostro 14,4 : 1</span></div></div>
+    </div>
+    <h3 style="margin-top:28px">Stati dei valori</h3>
+    <p class="muto">Sempre colore <b>e</b> parola insieme, così si capisce anche senza distinguere i colori. Si dice "Nei limiti", mai "normale": l'app confronta, non giudica.</p>
+    <div class="stati">
+      <span class="pill" style="background:#E2F1E8;color:#2E7A55">Nei limiti</span>
+      <span class="pill" style="background:#FCF2D9;color:#7A5200">Attenzione</span>
+      <span class="pill" style="background:#FBE5DF;color:#B1432D">Critico</span>
+      <span class="pill" style="background:#EEEFF4;color:#565C74">Nessun dato</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Caratteri</h2>
+    <p class="muto"><b>Avenir Next</b> per titoli, numeri grandi e logo: tondo e cordiale. Il <b>carattere di sistema</b> per tutto il resto: il più leggibile su ogni telefono.
+      Entrambi sono già installati, quindi l'app funziona anche senza internet.</p>
+    <div class="carta scala">
+      <div><span class="et">Saluto · 36 px</span><span style="font:700 36px var(--titoli)">Buongiorno, Maria</span></div>
+      <div><span class="et">Valore · 32 px</span><span style="font:700 32px var(--titoli)">128/82 <small style="font:600 15px var(--testo);color:var(--inchiostro-2)">mmHg</small></span></div>
+      <div><span class="et">Titolo · 20 px</span><span style="font:700 20px var(--titoli)">Promemoria di oggi</span></div>
+      <div><span class="et">Testo · 17–24 px</span><span>Tutto bene! I tuoi valori sono stati inviati a Luca.</span></div>
+    </div>
+    <p class="muto" style="margin-top:12px">Nell'app dell'anziano il testo non scende mai sotto i 20 px e si può ingrandire dal Profilo.</p>
+  </section>
+
+  <section>
+    <h2>Come parla Vicino</h2>
+    <p>Come un buon vicino: <b>presente, discreto, mai allarmista</b>. Dà del tu, usa frasi brevi e chiama le persone per nome.
+      Informa e collega; non fa diagnosi, non nomina farmaci, non giudica i valori.</p>
+    <div class="voce">
+      <div class="si"><b>Sì</b>«Tutto bene! I tuoi valori sono stati inviati a Luca.»</div>
+      <div class="no"><b>No</b>«Parametri vitali trasmessi al caregiver.»</div>
+      <div class="si"><b>Sì</b>«Alcuni valori sono fuori dai limiti. Abbiamo avvisato Luca.»</div>
+      <div class="no"><b>No</b>«Attenzione! Pressione alta, rischio elevato.»</div>
+      <div class="si"><b>Sì</b>«Sono le 9:00. Terapia del mattino come indicato dal medico.»</div>
+      <div class="no"><b>No</b>«Prendi 1 compressa da 5 mg.»</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Componenti</h2>
+    <div class="griglia" style="align-items:start">
+      <div class="carta">
+        <h3>Pulsanti</h3>
+        <div class="bottoni">
+          <span class="btn" style="background:var(--notte)">Misura ora</span>
+          <span class="btn" style="background:var(--rosmarino)">Fatto</span>
+          <span class="btn" style="background:var(--mattone)">Chiama il 112</span>
+        </div>
+        <p class="muto" style="margin-top:14px">Un'azione per pulsante, con un verbo che dice cosa succede. Nell'app dell'anziano i pulsanti sono alti almeno 64 px.</p>
+      </div>
+      <div class="carta">
+        <h3>Il momento del marchio: la sveglia</h3>
+        <p class="muto">Quando arriva l'ora, lo schermo diventa una finestra accesa nella notte. Suono, voce e vibrazione finché la persona non preme «Fatto».</p>
+        <div class="telefono" aria-hidden="true">
+          <div class="anello"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#1A2447" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M4.5 5 7 3M19.5 5 17 3"/></svg></div>
+          <p class="ora">09:00</p>
+          <p class="cosa">Terapia del mattino</p>
+          <span class="fatto">Fatto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Le persone e gli username</h2>
+    <p class="muto">Le due app mostrano sempre gli stessi nomi e gli stessi username, presi da un solo profilo condiviso (<code>vicino.js</code>).
+      Nella demo sono personaggi inventati.</p>
+    <div class="griglia">
+      <div class="carta"><h3>Maria Rossi</h3><p class="muto" style="margin:0">@maria.rossi · app <i>anziano</i></p></div>
+      <div class="carta"><h3>Luca Rossi</h3><p class="muto" style="margin:0">@luca.rossi · figlio · app <i>familiare</i></p></div>
+      <div class="carta"><h3>Codice famiglia</h3><p class="muto" style="margin:0">VCN-4821 · collega le due app</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="orizzontale" style="font-size:22px"><svg aria-hidden="true" style="width:30px;height:30px"><use href="#simbolo"/></svg>vicino</div>
+    <p style="margin-top:10px">Brand identity del progetto Vicino · Long Life Hack 2026 · Testi e grafica: CC BY-NC 4.0.
+      Prototipo non commerciale: non è un dispositivo medico. Per le emergenze chiama il 112.</p>
+  </footer>
+</main>
+</body>
+</html>

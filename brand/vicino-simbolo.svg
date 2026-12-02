@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512" role="img" aria-label="Vicino">
+  <!-- Simbolo di Vicino: due porte sulla stessa strada, una accesa. "La porta accanto". -->
+  <rect width="32" height="32" rx="9" fill="#26335E"/>
+  <path d="M6 25V15.5a4.25 4.25 0 0 1 8.5 0V25z" fill="#F2B441"/>
+  <path d="M18 25V15.5a3.25 3.25 0 0 1 6.5 0V25" fill="none" stroke="#F2B441" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M4.5 25.5h23" stroke="#F2B441" stroke-width="2" stroke-linecap="round"/>
+</svg>

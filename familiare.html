@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F5F8">
+  <title>Vicino – Familiare</title>
+
+  <style>
+    /* =========================================================
+       SISTEMA DI DESIGN "VICINO" (uguale in anziano.html)
+       - azzurro, verde acqua, bianco: colori del marchio
+       - corallo: accento (chiamate, "?")
+       - verde / arancione / rosso: SOLO per lo stato dei valori
+       ========================================================= */
+    :root {
+      --azzurro: #26335E;  --azzurro-scuro: #1A2447;  --azzurro-chiaro: #E7EAF4;
+      --acqua: #3B7A63;    --acqua-scuro: #2A5B49;    --acqua-chiaro: #E1F0E9;
+      --corallo: #D0644A;  --corallo-scuro: #B1432D;  --corallo-chiaro: #FBE9E4;
+
+      --sfondo: #F5F5F8;   --superficie: #FFFFFF;     --superficie-2: #F9F9FB;
+      --testo: #1C2238;    --testo-2: #565C74;        --bordo: #E2E4EC;   --separatore: #ECEDF2;
+
+      --ok: #2E7A55;   --ok-chiaro: #E2F1E8;
+      --att: #D99A16;  --att-scuro: #7A5200;  --att-chiaro: #FCF2D9;
+      --crit: #B1432D; --crit-chiaro: #FBE5DF;
+      --vuoto: #8E93A8;
+
+      --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;
+      --r-s: 10px; --r-m: 14px; --r-l: 20px; --r-xl: 26px; --r-pill: 999px;
+      --ombra-1: 0 1px 2px rgba(28, 34, 56, .05), 0 2px 10px rgba(28, 34, 56, .05);
+      --ombra-2: 0 8px 28px rgba(28, 34, 56, .16);
+      --barra-h: 64px;
+      --durata: .22s;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--sfondo);
+      color: var(--testo);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.bloccato { overflow: hidden; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--azzurro); }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--azzurro); outline-offset: 2px; border-radius: 6px; }
+
+    .ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic-s { width: 18px; height: 18px; }
+    .ic-l { width: 30px; height: 30px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .salta { position: absolute; left: -999px; top: 8px; z-index: 200; background: var(--azzurro); color: #fff; padding: 10px 16px; border-radius: var(--r-s); }
+    .salta:focus { left: 8px; }
+
+    /* ====== STRUTTURA ====== */
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: calc(var(--sp-4) + env(safe-area-inset-top)) var(--sp-4) calc(var(--barra-h) + var(--sp-8) + env(safe-area-inset-bottom));
+    }
+
+    .vista { animation: entra var(--durata) ease-out; }
+    @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .vista-testa { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); margin: var(--sp-2) 0 var(--sp-4); }
+    .vista-titolo { margin: 0; font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+    .vista-sotto { margin: 4px 0 0; color: var(--testo-2); font-size: 15px; }
+
+    .marchio-riga { display: flex; align-items: center; gap: var(--sp-2); font-weight: 800; color: var(--acqua-scuro); font-size: 15px; letter-spacing: .02em; }
+    .logo { width: 28px; height: 28px; flex: none; }
+
+    .titolo-sezione { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: var(--sp-6) 0 var(--sp-3); }
+    .titolo-sezione h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+    .link-sezione { background: none; border: 0; color: var(--azzurro); font-weight: 600; min-height: 44px; padding: 0 var(--sp-2); }
+
+    .card { background: var(--superficie); border-radius: var(--r-l); box-shadow: var(--ombra-1); padding: var(--sp-4); }
+
+    /* ====== PULSANTI ====== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+      min-height: 48px; padding: 10px 18px; border-radius: var(--r-m); border: 2px solid transparent;
+      font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .1s ease, background var(--durata);
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primario   { background: var(--azzurro); color: #fff; }
+    .btn-primario:hover { background: var(--azzurro-scuro); }
+    .btn-secondario { background: var(--azzurro-chiaro); color: var(--azzurro-scuro); }
+    .btn-secondario:hover { background: #D6DBEC; }
+    .btn-contorno   { background: var(--superficie); color: var(--azzurro); border-color: var(--azzurro); }
+    .btn-emergenza  { background: var(--corallo-scuro); color: #fff; }
+    .btn-emergenza:hover { background: #8C3322; }
+    .btn-pericolo   { background: var(--superficie); color: var(--corallo-scuro); border-color: var(--corallo); }
+    .btn-pericolo.pieno { background: var(--corallo-scuro); color: #fff; border-color: var(--corallo-scuro); }
+    .btn-piccolo    { min-height: 44px; padding: 6px 14px; font-size: 15px; }
+    .btn-blocco     { width: 100%; }
+
+    .azioni-rapide { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+
+    .btn-aiuto {
+      width: 32px; height: 32px; flex: none; border-radius: 50%; position: relative;
+      border: 2px solid var(--corallo); background: var(--corallo-chiaro); color: var(--corallo-scuro);
+      font-weight: 800; font-size: 16px; line-height: 1;
+    }
+    .btn-aiuto::after { content: ""; position: absolute; inset: -7px; }   /* area toccabile 46px */
+    .btn-aiuto:hover { background: var(--corallo-scuro); color: #fff; border-color: var(--corallo-scuro); }
+
+    /* ====== PILLOLE DI STATO ====== */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 700; background: #EEEFF4; color: var(--testo-2); white-space: nowrap; }
+    .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vuoto); }
+    .pill.ok         { background: var(--ok-chiaro);   color: var(--ok); }
+    .pill.ok::before { background: var(--ok); }
+    .pill.attenzione { background: var(--att-chiaro);  color: var(--att-scuro); }
+    .pill.attenzione::before { background: var(--att); }
+    .pill.critico    { background: var(--crit-chiaro); color: var(--crit); }
+    .pill.critico::before { background: var(--crit); }
+    .pill.info       { background: var(--azzurro-chiaro); color: var(--azzurro-scuro); }
+    .pill.info::before { background: var(--azzurro); }
+    .pill.acqua      { background: var(--acqua-chiaro); color: var(--acqua-scuro); }
+    .pill.acqua::before { background: var(--acqua); }
+    .pill.neutra::before { display: none; }
+
+    /* ====== RIEPILOGO: STATO GENERALE ====== */
+    .stato-generale { display: flex; gap: var(--sp-4); align-items: center; border-left: 6px solid var(--vuoto); }
+    .stato-generale.ok         { border-left-color: var(--ok); }
+    .stato-generale.attenzione { border-left-color: var(--att); }
+    .stato-generale.critico    { border-left-color: var(--crit); }
+    .stato-cerchio { width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #EEEFF4; color: var(--testo-2); }
+    .stato-generale.ok .stato-cerchio         { background: var(--ok-chiaro);   color: var(--ok); }
+    .stato-generale.attenzione .stato-cerchio { background: var(--att-chiaro);  color: var(--att-scuro); }
+    .stato-generale.critico .stato-cerchio    { background: var(--crit-chiaro); color: var(--crit); }
+    .stato-titolo { margin: 0; font-size: 20px; font-weight: 800; }
+    .stato-testo  { margin: 2px 0 0; color: var(--testo-2); font-size: 15px; }
+
+    /* Banner nuovi avvisi */
+    .banner { display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-4); border-radius: var(--r-l); margin-bottom: var(--sp-4); background: var(--att-chiaro); border: 2px solid var(--att); }
+    .banner.critico { background: var(--crit-chiaro); border-color: var(--crit); }
+    .banner .ic { color: var(--att-scuro); margin-top: 2px; }
+    .banner.critico .ic { color: var(--crit); }
+    .banner-testo { flex: 1; min-width: 0; }
+    .banner-titolo { margin: 0; font-weight: 800; }
+    .banner-msg { margin: 2px 0 var(--sp-3); overflow-wrap: anywhere; }
+    .banner-azioni { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+    /* ====== CARD DEI PARAMETRI ====== */
+    .griglia { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+    .card-param { padding: 0; overflow: hidden; border-top: 4px solid var(--vuoto); }
+    .card-param.ok { border-top-color: var(--ok); }
+    .card-param.attenzione { border-top-color: var(--att); }
+    .card-param.critico { border-top-color: var(--crit); }
+    .card-param-testa { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-4) var(--sp-4) 0; }
+    .card-param-testa h3 { margin: 0; font-size: 16px; font-weight: 700; flex: 1; }
+    .param-icona { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: #fff; flex: none; }
+    .param-icona .ic { width: 19px; height: 19px; }
+    .bg-glicemia { background: var(--corallo-scuro); }
+    .bg-battito  { background: var(--corallo); }
+    .bg-pressione{ background: var(--azzurro); }
+    .bg-passi    { background: var(--acqua); }
+
+    .card-param-corpo { display: block; width: 100%; text-align: left; background: none; border: 0; padding: var(--sp-2) var(--sp-4) var(--sp-4); }
+    .card-param-corpo:hover { background: var(--superficie-2); }
+    .valore-riga { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .valore { font-size: 36px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .unita { color: var(--testo-2); font-weight: 600; }
+    .trend { display: inline-flex; align-items: center; gap: 4px; color: var(--testo-2); font-size: 14px; font-weight: 600; margin-left: auto; }
+    .meta { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-2); }
+    .fonte { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--testo-2); }
+    .fascia { margin: var(--sp-2) 0 0; font-size: 14px; color: var(--testo-2); }
+    .spark { position: relative; height: 56px; margin-top: var(--sp-3); }
+    .spark-vuoto { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: var(--testo-2); background: var(--superficie-2); border-radius: var(--r-s); }
+
+    /* Riepilogo di oggi */
+    .tessere { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+    .tessera { background: var(--superficie); border-radius: var(--r-m); box-shadow: var(--ombra-1); padding: var(--sp-3); }
+    .tessera b { display: block; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .tessera span { font-size: 13px; color: var(--testo-2); }
+
+    /* ====== PROMEMORIA ====== */
+    .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+    .promemoria { display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-3); border: 1px solid var(--bordo); border-radius: var(--r-m); background: var(--superficie); }
+    .promemoria.concluso { opacity: .55; }
+    .pm-icona { width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--acqua-chiaro); display: grid; place-items: center; font-size: 22px; }
+    .pm-ora { flex: none; min-width: 56px; font-size: 20px; font-weight: 800; color: var(--azzurro); padding-top: 6px; font-variant-numeric: tabular-nums; }
+    .pm-testo { flex: 1; min-width: 0; }
+    .pm-titolo { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+    .pm-dettaglio { margin: 2px 0 0; font-size: 14px; color: var(--testo-2); overflow-wrap: anywhere; }
+    .pm-azioni { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+    .stato-pm { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: var(--r-pill); font-size: 13px; font-weight: 700; background: var(--azzurro-chiaro); color: var(--azzurro-scuro); }
+    .stato-pm.fatto { background: var(--ok-chiaro); color: var(--ok); }
+    .stato-pm.non-confermato { background: var(--att-chiaro); color: var(--att-scuro); }
+    .sottolista { font-size: 15px; font-weight: 700; color: var(--acqua-scuro); margin: var(--sp-4) 0 var(--sp-2); }
+
+    .modulo { margin-top: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-m); background: var(--azzurro-chiaro); }
+    .modulo h3 { margin: 0 0 var(--sp-3); font-size: 18px; color: var(--azzurro-scuro); }
+    .campo { margin: 0 0 var(--sp-4); border: 0; padding: 0; min-width: 0; }
+    .campo > label, .campo > legend { display: block; font-weight: 700; margin-bottom: 6px; padding: 0; font-size: 15px; }
+    .facoltativo { font-weight: 400; color: var(--testo-2); }
+    .campo input[type="text"], .campo input[type="tel"], .campo input[type="date"], .campo input[type="time"], .campo select, .campo textarea {
+      width: 100%; min-height: 48px; padding: 10px 12px; background: var(--superficie); border: 2px solid var(--bordo); border-radius: var(--r-s);
+    }
+    .campo textarea { min-height: 76px; resize: vertical; }
+    .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--azzurro); box-shadow: 0 0 0 3px rgba(38, 51, 94, .18); }
+    .non-valido { border-color: var(--corallo) !important; }
+    .errore { color: var(--corallo-scuro); font-size: 14px; font-weight: 600; margin: 6px 0 0; }
+    .errore:empty { display: none; }
+    .aiuto-campo { font-size: 13px; color: var(--testo-2); margin: 6px 0 0; }
+    .riga-due { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--sp-3); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .chip > span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: var(--r-pill); border: 2px solid var(--bordo); background: var(--superficie); font-weight: 600; font-size: 15px; cursor: pointer; user-select: none; }
+    .chip input:checked + span { border-color: var(--azzurro); background: var(--azzurro); color: #fff; }
+    .chip input:focus-visible + span { outline: 3px solid var(--azzurro); outline-offset: 2px; }
+    .chips.giorni .chip > span { width: 44px; justify-content: center; padding: 8px 0; }
+    .spunta { display: flex; gap: var(--sp-3); align-items: flex-start; font-weight: 600; cursor: pointer; }
+    .spunta input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--azzurro); flex: none; }
+    .riga-azioni { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+    .vuoto { padding: var(--sp-5) var(--sp-4); border-radius: var(--r-m); border: 2px dashed var(--bordo); color: var(--testo-2); text-align: center; font-size: 15px; }
+    .vuoto .ic { display: block; margin: 0 auto var(--sp-2); color: var(--vuoto); width: 32px; height: 32px; }
+    .vuoto b { display: block; color: var(--testo); font-size: 16px; }
+
+    /* ====== STRUMENTI DEMO ====== */
+    .demo { margin-top: var(--sp-8); border: 2px dashed #C3C7D6; border-radius: var(--r-l); padding: 0 var(--sp-4); background: rgba(255,255,255,.5); }
+    .demo summary { min-height: 48px; display: flex; align-items: center; gap: var(--sp-2); font-weight: 700; color: var(--testo-2); cursor: pointer; list-style: none; }
+    .demo summary::-webkit-details-marker { display: none; }
+    .demo[open] { padding-bottom: var(--sp-4); }
+    .demo-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+    .demo-griglia button { min-height: 48px; border-radius: var(--r-s); border: 2px solid var(--azzurro); background: var(--superficie); color: var(--azzurro); font-weight: 600; }
+    .demo-griglia button.neutro { border-color: var(--testo-2); color: var(--testo-2); }
+    .demo p { margin: 0 0 var(--sp-3); font-size: 14px; color: var(--testo-2); }
+
+    /* ====== CONTROLLO SEGMENTATO ====== */
+    .segmentato { display: flex; gap: 2px; padding: 3px; background: #E8E9F0; border-radius: 12px; }
+    .segmentato button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: transparent; font-weight: 600; font-size: 15px; color: var(--testo-2); padding: 0 6px; white-space: nowrap; }
+    .segmentato button[aria-pressed="true"] { background: var(--superficie); color: var(--testo); box-shadow: 0 1px 3px rgba(28, 34, 56, .15); }
+    .scorri { overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--sp-4)); padding: 0 var(--sp-4); }
+    .scorri::-webkit-scrollbar { display: none; }
+    .chips-param { display: flex; gap: var(--sp-2); width: max-content; }
+    .chips-param button { min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 2px solid var(--bordo); background: var(--superficie); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .chips-param button[aria-pressed="true"] { background: var(--testo); border-color: var(--testo); color: #fff; }
+
+    /* ====== ANDAMENTI ====== */
+    .grafico-grande { position: relative; height: 260px; }
+    .legenda { display: flex; flex-wrap: wrap; gap: var(--sp-3); font-size: 13px; color: var(--testo-2); margin-top: var(--sp-3); }
+    .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+    .quadratino { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .statistiche { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+    .stat { background: var(--superficie-2); border-radius: var(--r-m); padding: var(--sp-3); }
+    .stat span { display: block; font-size: 13px; color: var(--testo-2); }
+    .stat b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat-serie { font-size: 13px; font-weight: 700; color: var(--testo-2); margin: var(--sp-3) 0 6px; }
+
+    /* ====== LISTE IN STILE "IMPOSTAZIONI" ====== */
+    .gruppo { background: var(--superficie); border-radius: var(--r-l); box-shadow: var(--ombra-1); overflow: hidden; }
+    .gruppo-titolo { margin: var(--sp-6) var(--sp-4) var(--sp-2); font-size: 13px; font-weight: 700; color: var(--testo-2); text-transform: uppercase; letter-spacing: .05em; }
+    .gruppo-nota { margin: var(--sp-2) var(--sp-4) 0; font-size: 13px; color: var(--testo-2); }
+    .riga { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: 10px var(--sp-4); background: none; border: 0; border-bottom: 1px solid var(--separatore); text-align: left; text-decoration: none; color: inherit; }
+    .gruppo > .riga:last-child, .gruppo > :last-child > .riga { border-bottom: 0; }
+    button.riga:hover, a.riga:hover { background: var(--superficie-2); }
+    .riga-icona { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: #fff; flex: none; }
+    .riga-icona .ic { width: 19px; height: 19px; }
+    .riga-testo { flex: 1; min-width: 0; }
+    .riga-testo b { display: block; font-weight: 600; }
+    .riga-testo small { display: block; color: var(--testo-2); font-size: 13px; overflow-wrap: anywhere; }
+    .riga-valore { color: var(--testo-2); font-size: 15px; text-align: right; }
+    .chevron { color: #A7ABBD; }
+
+    .interruttore { appearance: none; -webkit-appearance: none; width: 51px; height: 31px; flex: none; border-radius: var(--r-pill); background: #CDD0DC; position: relative; cursor: pointer; transition: background var(--durata); margin: 0; }
+    .interruttore::before { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); transition: transform var(--durata); }
+    .interruttore:checked { background: var(--acqua); }
+    .interruttore:checked::before { transform: translateX(20px); }
+
+    .profilo-testa { display: flex; align-items: center; gap: var(--sp-4); }
+    .avatar { width: 60px; height: 60px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--azzurro), var(--acqua)); }
+    .avatar.piccolo { width: 44px; height: 44px; font-size: 17px; }
+
+    .piede { text-align: center; color: var(--testo-2); font-size: 13px; margin: var(--sp-8) 0 0; }
+    .piede .logo { width: 36px; height: 36px; display: block; margin: 0 auto var(--sp-2); }
+
+    /* ====== AVVISI ====== */
+    .avviso { display: flex; gap: var(--sp-3); align-items: flex-start; width: 100%; text-align: left; padding: var(--sp-3) var(--sp-4); background: var(--superficie); border: 0; border-bottom: 1px solid var(--separatore); }
+    .avviso:hover { background: var(--superficie-2); }
+    li:last-child > .avviso { border-bottom: 0; }
+    .avviso-icona { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--att-chiaro); color: var(--att-scuro); }
+    .avviso-icona.critico { background: var(--crit-chiaro); color: var(--crit); }
+    .avviso-corpo { flex: 1; min-width: 0; }
+    .avviso-titolo { display: flex; align-items: center; gap: var(--sp-2); font-weight: 700; }
+    .punto-nuovo { width: 9px; height: 9px; border-radius: 50%; background: var(--azzurro); flex: none; }
+    .avviso-msg { margin: 2px 0 6px; color: var(--testo-2); font-size: 15px; overflow-wrap: anywhere; }
+    .avviso-ora { font-size: 13px; color: var(--testo-2); white-space: nowrap; }
+    .lista-avvisi { list-style: none; margin: 0; padding: 0; }
+
+    .dettaglio-valore { font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+    .tabella { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .tabella th, .tabella td { text-align: left; padding: 10px var(--sp-4); border-bottom: 1px solid var(--separatore); vertical-align: top; }
+    .tabella th { color: var(--testo-2); font-weight: 600; width: 42%; }
+    .tabella tr:last-child th, .tabella tr:last-child td { border-bottom: 0; }
+
+    .misure-lista .riga { min-height: 52px; }
+    .misure-lista .valore-piccolo { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ====== PAGINA INTERNA (sottopagine) ====== */
+    .pagina {
+      position: fixed; inset: 0; z-index: 60; background: var(--sfondo); overflow-y: auto; overscroll-behavior: contain;
+      transform: translateX(100%); transition: transform var(--durata) ease-out;
+    }
+    .pagina.aperta { transform: none; }
+    .pagina-barra {
+      position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-2);
+      min-height: 56px; padding: env(safe-area-inset-top) var(--sp-2) 0; background: rgba(245, 245, 248, .92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--bordo);
+    }
+    .pagina-indietro { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 10px 0 4px; border: 0; background: none; color: var(--azzurro); font-weight: 600; font-size: 16px; }
+    .pagina-titolo { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 17px; font-weight: 700; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pagina-corpo { max-width: 680px; margin: 0 auto; padding: var(--sp-4) var(--sp-4) calc(var(--sp-8) + env(safe-area-inset-bottom)); }
+    .testo-lungo h3 { font-size: 17px; margin: var(--sp-5) 0 var(--sp-2); }
+    .testo-lungo p, .testo-lungo li { color: var(--testo); font-size: 15px; }
+    .testo-lungo ul { padding-left: 20px; }
+    .nota { font-size: 14px; color: var(--testo-2); background: var(--superficie-2); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); margin: var(--sp-4) 0; border-left: 4px solid var(--acqua); }
+    .avvertenza { font-size: 14px; color: var(--testo); background: var(--azzurro-chiaro); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); margin: var(--sp-4) 0; }
+    pre.licenza { white-space: pre-wrap; font-size: 12.5px; background: var(--superficie); border-radius: var(--r-m); padding: var(--sp-4); border: 1px solid var(--bordo); }
+
+    .blocco-info { background: var(--superficie); border-radius: var(--r-l); box-shadow: var(--ombra-1); padding: var(--sp-4); margin-bottom: var(--sp-3); }
+    .blocco-info h3 { margin: 0 0 6px; font-size: 16px; color: var(--acqua-scuro); }
+    .blocco-info ul { margin: 0; padding-left: 20px; }
+    .blocco-info li { margin-bottom: 4px; }
+    .blocco-info p { margin: 0 0 6px; }
+    .riga-soglia { display: flex; gap: var(--sp-2); align-items: baseline; margin-bottom: 6px; }
+    .riga-soglia .pill { flex: none; }
+
+    /* ====== FOGLIO DI CONFERMA (dentro la pagina, niente confirm()) ====== */
+    .velo { position: fixed; inset: 0; z-index: 80; background: rgba(28, 34, 56, .4); display: flex; align-items: flex-end; justify-content: center; padding: var(--sp-4); }
+    .foglio { width: 100%; max-width: 460px; background: var(--superficie); border-radius: var(--r-xl); padding: var(--sp-5); box-shadow: var(--ombra-2); animation: sale var(--durata) ease-out; margin-bottom: env(safe-area-inset-bottom); }
+    @keyframes sale { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .foglio h2 { margin: 0 0 6px; font-size: 20px; }
+    .foglio p { margin: 0 0 var(--sp-4); color: var(--testo-2); }
+    .foglio .riga-azioni { flex-direction: column; }
+    .foglio .btn { width: 100%; }
+
+    .toast { position: fixed; left: 50%; bottom: calc(var(--barra-h) + 16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90; background: var(--testo); color: #fff; padding: 12px 18px; border-radius: var(--r-m); font-weight: 600; box-shadow: var(--ombra-2); max-width: calc(100% - 32px); animation: sale var(--durata) ease-out; }
+
+    /* ====== BARRA DI NAVIGAZIONE ====== */
+    .barra-tab {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex;
+      padding: 4px 4px env(safe-area-inset-bottom); background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--bordo);
+    }
+    .barra-marchio { display: none; }
+    .tab { flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--testo-2); font-size: 12px; font-weight: 600; position: relative; border-radius: 12px; }
+    .tab[aria-current="page"] { color: var(--azzurro); }
+    .tab .badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--crit); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+
+    /* ====== PC E TABLET ====== */
+    @media (min-width: 700px) {
+      .griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .riga-due { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-griglia { grid-template-columns: repeat(5, auto); justify-content: start; }
+      .demo-griglia button { padding: 0 14px; }
+      .azioni-rapide { display: flex; justify-content: flex-start; }
+      .grafico-grande { height: 320px; }
+      .velo { align-items: center; }
+      .pagina { left: auto; width: min(560px, 100%); box-shadow: var(--ombra-2); }
+    }
+    @media (min-width: 960px) {
+      .app { margin-left: 248px; padding-top: var(--sp-8); padding-bottom: var(--sp-8); }
+      .barra-tab { top: 0; right: auto; width: 248px; flex-direction: column; gap: 4px; padding: var(--sp-6) var(--sp-3); border-top: 0; border-right: 1px solid var(--bordo); }
+      .barra-marchio { display: flex; margin: 0 var(--sp-2) var(--sp-6); font-size: 18px; }
+      .barra-marchio .logo { width: 34px; height: 34px; }
+      .tab { flex: none; flex-direction: row; justify-content: flex-start; gap: var(--sp-3); min-height: 48px; padding: 0 var(--sp-3); font-size: 15px; }
+      .tab[aria-current="page"] { background: var(--azzurro-chiaro); }
+      .tab .badge { position: static; margin-left: auto; }
+      .toast { bottom: 24px; }
+      .vista-testa .marchio-riga { display: none; }
+    }
+    @media (min-width: 1200px) {
+      .griglia { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* =========================================================
+       BRAND VICINO · "la porta accanto" (guida completa in brand/index.html)
+       Notte #26335E primario · Lume #F2B441 solo come luce (mai testo su bianco)
+       Rosmarino #3B7A63 fatto/positivo · Mattone #B1432D solo emergenze
+       ========================================================= */
+    :root {
+      --lume: #F2B441; --lume-chiaro: #FDF0D3;
+      --font-titoli: "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    .vista-titolo, .titolo-sezione h2, .stato-titolo, .valore, .dettaglio-valore, .foglio h2, .pagina-titolo, .pm-ora, .tessera b, .stat b {
+      font-family: var(--font-titoli);
+    }
+    .marchio-riga { font-family: var(--font-titoli); font-size: 17px; font-weight: 700; color: var(--azzurro); text-transform: lowercase; letter-spacing: 0; }
+    .account { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--azzurro); overflow-wrap: anywhere; }
+    .avatar { background: var(--azzurro); color: var(--lume); }
+    .tab[aria-current="page"] { box-shadow: inset 0 3px 0 var(--lume); }
+    .stato-pm.suonando { background: var(--lume-chiaro); color: var(--att-scuro); }
+    @media (min-width: 960px) {
+      .barra-marchio { font-size: 22px; }
+      .tab[aria-current="page"] { box-shadow: inset 3px 0 0 var(--lume); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="salta" href="#app">Vai al contenuto</a>
+
+  <!-- ===================== ICONE SVG (disegnate per Vicino) ===================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Simbolo di Vicino: due porte sulla stessa strada, una accesa ("la porta accanto"). Vedi brand/ -->
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="9" fill="#26335E"/>
+      <path d="M6 25V15.5a4.25 4.25 0 0 1 8.5 0V25z" fill="#F2B441"/>
+      <path d="M18 25V15.5a3.25 3.25 0 0 1 6.5 0V25" fill="none" stroke="#F2B441" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M4.5 25.5h23" stroke="#F2B441" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M12 17.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 4-5 3 3 5-6"/></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-ingranaggio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4-2 1.3a11 11 0 0 0 5.4 5.4l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15.5 15.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-goccia" viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></symbol>
+    <symbol id="i-cuore" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-pressione" viewBox="0 0 24 24"><path d="M4.5 16a7.5 7.5 0 1 1 15 0"/><path d="m12 16 3.5-4.5"/><circle cx="12" cy="16" r="1.2"/><path d="M4 19.5h16"/></symbol>
+    <symbol id="i-passi" viewBox="0 0 24 24"><path d="M8 3.5c1.7 0 2.5 2 2.5 4.5S9.7 12 8.5 12 6 10.5 6 8s.3-4.5 2-4.5z"/><path d="M6.5 14.5h3.5v1.8a1.8 1.8 0 0 1-3.5 0z"/><path d="M16 7.5c1.7 0 2 2 2 4.5s-1.3 4-2.5 4S13.5 14.5 13.5 12s.8-4.5 2.5-4.5z"/><path d="M14 18.5h3.5v1.3a1.8 1.8 0 0 1-3.5 0z"/></symbol>
+    <symbol id="i-orologio" viewBox="0 0 24 24"><rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6l.8-3h4.4L15 6M9 18l.8 3h4.4L15 18"/><path d="M12 9.5V12l1.6 1"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-indietro" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-su" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-giu" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-uguale" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="i-allerta" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+    <symbol id="i-sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.1"/></symbol>
+    <symbol id="i-spunta" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-cerchio-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.5 9.5"/></symbol>
+    <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-contatti" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M18 19.5a6.5 6.5 0 0 0-2.5-5.2"/></symbol>
+    <symbol id="i-centro" viewBox="0 0 24 24"><path d="M4 20.5V8l8-4.5L20 8v12.5"/><path d="M2.5 20.5h19"/><path d="M12 9v6M9 12h6"/></symbol>
+    <symbol id="i-cursori" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-dispositivi" viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="16" rx="2.5"/><rect x="15.5" y="9" width="5.5" height="7" rx="1.8"/><path d="M7.5 17h2"/></symbol>
+    <symbol id="i-scudo" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-scarica" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19.5h14"/></symbol>
+    <symbol id="i-cestino" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-matita" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-piu" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/></symbol>
+    <symbol id="i-codice" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-stelle" viewBox="0 0 24 24"><path d="M12 3.5l2.4 5 5.4.6-4 3.7 1.1 5.3L12 15.4l-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z"/></symbol>
+    <symbol id="i-sveglia" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M4.5 5 7 3M19.5 5 17 3"/></symbol>
+    <symbol id="i-provetta" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-8.5V3"/><path d="M7.5 14h9"/></symbol>
+  </svg>
+
+  <!-- ===================== BARRA DI NAVIGAZIONE ===================== -->
+  <nav class="barra-tab" id="barra-tab" aria-label="Sezioni dell'app">
+    <div class="marchio-riga barra-marchio"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>Vicino</div>
+    <button class="tab" data-vista="riepilogo"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Riepilogo</button>
+    <button class="tab" data-vista="andamenti"><svg class="ic" aria-hidden="true"><use href="#i-grafico"/></svg>Andamenti</button>
+    <button class="tab" data-vista="avvisi"><svg class="ic" aria-hidden="true"><use href="#i-campana"/></svg>Avvisi<span class="badge" id="badge-avvisi" hidden></span></button>
+    <button class="tab" data-vista="impostazioni"><svg class="ic" aria-hidden="true"><use href="#i-ingranaggio"/></svg>Impostazioni</button>
+  </nav>
+
+  <main class="app" id="app" tabindex="-1">
+
+    <!-- ===================== RIEPILOGO ===================== -->
+    <section class="vista" id="vista-riepilogo" aria-labelledby="t-riepilogo" hidden>
+      <div class="vista-testa">
+        <div>
+          <div class="marchio-riga"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>Vicino</div>
+          <h1 class="vista-titolo" id="t-riepilogo">Riepilogo</h1>
+          <p class="vista-sotto" id="riepilogo-sotto">Come sta Maria</p>
+          <p class="account" id="riepilogo-account"></p>
+        </div>
+        <span class="avatar piccolo" id="riepilogo-avatar" aria-hidden="true">M</span>
+      </div>
+
+      <div class="azioni-rapide" id="azioni-rapide"><!-- Chiama Maria / Chiama il 112 --></div>
+
+      <div id="banner-avvisi" aria-live="assertive"></div>
+
+      <div class="card stato-generale" id="stato-generale" aria-live="polite"></div>
+
+      <div class="titolo-sezione"><h2>Parametri</h2><button class="link-sezione" data-vai="andamenti">Andamenti</button></div>
+      <div class="griglia" id="griglia-parametri"></div>
+
+      <div id="blocco-oggi"></div>
+
+      <!-- PROMEMORIA PER MARIA -->
+      <div class="titolo-sezione">
+        <h2 id="promemoria-titolo">Promemoria per <span data-nome="paziente">Maria</span></h2>
+        <button class="btn btn-secondario btn-piccolo" id="btn-nuovo-promemoria" aria-expanded="false" aria-controls="modulo-promemoria">
+          <svg class="ic ic-s" aria-hidden="true"><use href="#i-piu"/></svg>Nuovo
+        </button>
+      </div>
+      <section class="card" aria-labelledby="promemoria-titolo">
+        <p class="vista-sotto" style="margin:0">Compaiono nell'app di <span data-nome="paziente">Maria</span> all'ora indicata. Lei preme «Fatto» e tu lo vedi qui.</p>
+
+        <form class="modulo" id="modulo-promemoria" novalidate hidden>
+          <h3 id="modulo-titolo">Nuovo promemoria</h3>
+          <div class="campo">
+            <label for="pm-titolo">Cosa deve ricordare</label>
+            <input type="text" id="pm-titolo" maxlength="60" autocomplete="off" placeholder="Es. Controllo della pressione">
+            <p class="errore" id="err-titolo"></p>
+          </div>
+          <fieldset class="campo">
+            <legend>Tipo</legend>
+            <div class="chips" id="pm-tipi"></div>
+          </fieldset>
+          <div class="riga-due">
+            <div class="campo">
+              <label for="pm-data">Giorno</label>
+              <input type="date" id="pm-data">
+              <p class="errore" id="err-data"></p>
+            </div>
+            <div class="campo">
+              <label for="pm-ora">Ora</label>
+              <input type="time" id="pm-ora">
+              <p class="errore" id="err-ora"></p>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="pm-ripeti">Ripeti</label>
+            <select id="pm-ripeti">
+              <option value="mai">Solo una volta</option>
+              <option value="ogni-giorno">Ogni giorno</option>
+              <option value="settimana">Solo alcuni giorni</option>
+            </select>
+          </div>
+          <fieldset class="campo" id="campo-giorni" hidden>
+            <legend>In quali giorni</legend>
+            <div class="chips giorni" id="pm-giorni"></div>
+            <p class="errore" id="err-giorni"></p>
+          </fieldset>
+          <div class="campo" id="campo-fine" hidden>
+            <label for="pm-fine">Fino al <span class="facoltativo">(facoltativo)</span></label>
+            <input type="date" id="pm-fine">
+            <p class="aiuto-campo">Lascia vuoto se deve continuare sempre.</p>
+            <p class="errore" id="err-fine"></p>
+          </div>
+          <div class="campo">
+            <label for="pm-note">Note per <span data-nome="paziente">Maria</span> <span class="facoltativo">(facoltativo)</span></label>
+            <textarea id="pm-note" maxlength="140" placeholder="Es. come indicato dal medico"></textarea>
+            <p class="aiuto-campo">Per le medicine scrivi la terapia così come l'ha prescritta il medico: Vicino non suggerisce né modifica farmaci o dosi.</p>
+          </div>
+          <div class="campo">
+            <label class="spunta"><input type="checkbox" id="pm-conferma" checked>
+              <span>Chiedi a <span data-nome="paziente">Maria</span> di premere «Fatto» e avvisami se non lo fa entro 30 minuti</span></label>
+          </div>
+          <div class="riga-azioni">
+            <button type="submit" class="btn btn-primario">Salva promemoria</button>
+            <button type="button" class="btn btn-contorno" id="btn-annulla-promemoria">Annulla</button>
+          </div>
+        </form>
+
+        <h3 class="sottolista">Oggi</h3>
+        <ul class="lista" id="lista-oggi"></ul>
+        <h3 class="sottolista">Tutti i promemoria</h3>
+        <ul class="lista" id="lista-tutti"></ul>
+      </section>
+
+      <!-- STRUMENTI DEMO -->
+      <details class="demo">
+        <summary><svg class="ic ic-s" aria-hidden="true"><use href="#i-provetta"/></svg>Strumenti demo (solo presentazione)</summary>
+        <p>Simulano il sensore e le azioni di <span data-nome="paziente">Maria</span>. Nel prototipo tutti i dati sono simulati.</p>
+        <div class="demo-griglia">
+          <button id="btn-normale">Misura normale</button>
+          <button id="btn-attenzione">Misura attenzione</button>
+          <button id="btn-critica">Misura critica</button>
+          <button id="btn-maria-fatto"><span data-nome="paziente">Maria</span> preme «Fatto»</button>
+          <button id="btn-prova-sveglia">⏰ Prova sveglia ora</button>
+          <button id="btn-azzera" class="neutro">Azzera dati</button>
+          <button class="neutro" onclick="DatiDemo.carica(); location.reload()">Ricarica dati di esempio</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================== ANDAMENTI ===================== -->
+    <section class="vista" id="vista-andamenti" aria-labelledby="t-andamenti" hidden>
+      <div class="vista-testa">
+        <div>
+          <h1 class="vista-titolo" id="t-andamenti">Andamenti</h1>
+          <p class="vista-sotto">Storico delle misure di <span data-nome="paziente">Maria</span></p>
+        </div>
+      </div>
+      <div class="scorri"><div class="chips-param" id="scelta-param" role="group" aria-label="Parametro"></div></div>
+      <div class="segmentato" id="scelta-periodo" role="group" aria-label="Periodo" style="margin-top:var(--sp-3)">
+        <button data-periodo="giorno">Giorno</button>
+        <button data-periodo="settimana">Settimana</button>
+        <button data-periodo="mese">Mese</button>
+      </div>
+      <div class="card" style="margin-top:var(--sp-3)">
+        <div id="andamenti-intesta"></div>
+        <div class="grafico-grande" id="contenitore-grande">
+          <canvas id="grafico-grande" role="img" aria-label="Grafico dell'andamento"></canvas>
+        </div>
+        <div class="legenda" id="legenda-grande"></div>
+      </div>
+      <div class="titolo-sezione"><h2>Statistiche</h2></div>
+      <div class="card" id="andamenti-statistiche"></div>
+      <div class="titolo-sezione"><h2>Misure</h2></div>
+      <div id="andamenti-misure"></div>
+    </section>
+
+    <!-- ===================== AVVISI ===================== -->
+    <section class="vista" id="vista-avvisi" aria-labelledby="t-avvisi" hidden>
+      <div class="vista-testa">
+        <div>
+          <h1 class="vista-titolo" id="t-avvisi">Avvisi</h1>
+          <p class="vista-sotto">Valori fuori dai limiti e richieste di aiuto di <span data-nome="paziente">Maria</span></p>
+        </div>
+      </div>
+      <div class="segmentato" id="filtro-avvisi" role="group" aria-label="Filtra gli avvisi">
+        <button data-filtro="tutti">Tutti</button>
+        <button data-filtro="davedere">Da vedere</button>
+        <button data-filtro="attenzione">Attenzione</button>
+        <button data-filtro="critico">Critici</button>
+      </div>
+      <div id="avvisi-azioni" style="margin-top:var(--sp-3)"></div>
+      <div id="avvisi-lista" style="margin-top:var(--sp-3)"></div>
+    </section>
+
+    <!-- ===================== IMPOSTAZIONI ===================== -->
+    <section class="vista" id="vista-impostazioni" aria-labelledby="t-impostazioni" hidden>
+      <div class="vista-testa">
+        <div><h1 class="vista-titolo" id="t-impostazioni">Impostazioni</h1></div>
+      </div>
+      <div id="impostazioni-corpo"></div>
+    </section>
+  </main>
+
+  <!-- ===================== PAGINA INTERNA ===================== -->
+  <div class="pagina" id="pagina" role="dialog" aria-modal="true" aria-labelledby="pagina-titolo" hidden>
+    <div class="pagina-barra">
+      <button class="pagina-indietro" id="pagina-indietro"><svg class="ic" aria-hidden="true"><use href="#i-indietro"/></svg>Indietro</button>
+      <h2 class="pagina-titolo" id="pagina-titolo"></h2>
+    </div>
+    <div class="pagina-corpo" id="pagina-corpo"></div>
+  </div>
+
+  <div id="contenitore-foglio"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- Chart.js 4.4.1 (licenza MIT) per i grafici: serve internet -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- File condiviso del progetto: NON modificarlo -->
+  <script src="comune.js"></script>
+  <!-- Solo su questo computer (non va su GitHub): il numero di Luca per provare "Chiama" -->
+  <script>
+    // privato.js esiste solo sul computer di chi presenta (non è su GitHub): lo carico solo in locale,
+    // così online non compare l'errore "file non trovato" nella console
+    if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") document.write('<script src="privato.js"><\/script>');
+  </script>
+  <!-- Condiviso con anziano.html: profilo, username, parametri e regole della sveglia -->
+  <script src="vicino.js"></script>
+  <!-- Dati di esempio inventati (Maria, 82 anni): si caricano da soli al primo avvio -->
+  <script src="dati-demo.js"></script>
+
+  <script>
+  "use strict";
+  // =========================================================
+  // 0. UTILITÀ
+  // =========================================================
+  const VERSIONE = "1.0.0";
+  const NOME_OROLOGIO = "Smartwatch";   // nome generico: il regolamento chiede di non usare marchi
+
+  const $  = (sel, radice = document) => radice.querySelector(sel);
+  const $$ = (sel, radice = document) => Array.from(radice.querySelectorAll(sel));
+
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function icona(id, classe = "") { return `<svg class="ic ${classe}" aria-hidden="true"><use href="#${id}"/></svg>`; }
+  function leggiOggetto(chiave, predefinito) {
+    try { const v = JSON.parse(localStorage.getItem(chiave)); return v && typeof v === "object" && !Array.isArray(v) ? v : predefinito; }
+    catch (e) { return predefinito; }
+  }
+  function scriviOggetto(chiave, valore) { localStorage.setItem(chiave, JSON.stringify(valore)); }
+
+  function dueCifre(n) { return (n < 10 ? "0" : "") + n; }
+  function dataStr(d) { return d.getFullYear() + "-" + dueCifre(d.getMonth() + 1) + "-" + dueCifre(d.getDate()); }
+  function oggiStr() { return dataStr(new Date()); }
+  function daStr(s) { const p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function dataBreve(s) { return daStr(s).toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" }); }
+  function soloOra(iso) { return new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }); }
+  function minutiDa(ora) { const p = ora.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function minutiAdesso() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  function numeroIt(n) { return Number(n).toLocaleString("it-IT"); }
+  function telPulito(t) { return String(t || "").replace(/[^\d+]/g, ""); }
+
+  function tempoFa(iso) {
+    const minuti = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+    if (minuti < 1) return "adesso";
+    if (minuti === 1) return "1 minuto fa";
+    if (minuti < 60) return minuti + " minuti fa";
+    const ore = Math.floor(minuti / 60);
+    if (ore === 1) return "1 ora fa";
+    if (ore < 24) return ore + " ore fa";
+    return formattaOra(iso);
+  }
+
+  let timerToast = null;
+  function toast(testo) {
+    const el = $("#toast");
+    el.textContent = testo; el.hidden = false;
+    clearTimeout(timerToast);
+    timerToast = setTimeout(() => { el.hidden = true; }, 3200);
+  }
+
+  const stile = getComputedStyle(document.documentElement);
+  const colore = nome => stile.getPropertyValue(nome).trim();
+
+  // =========================================================
+  // 1. IMPOSTAZIONI E PROFILO (chiavi proprie nel localStorage)
+  // =========================================================
+  const IMPOSTAZIONI_PREDEFINITE = {
+    notificheAttenzione: true, notificheCritici: true, suoni: true, riepilogo: true,
+    ultimaScheda: "riepilogo", periodo: "settimana", parametro: "glicemia"
+  };
+  let impostazioni = Object.assign({}, IMPOSTAZIONI_PREDEFINITE, leggiOggetto("impostazioni_familiare", {}));
+  function salvaImpostazioni() { scriviOggetto("impostazioni_familiare", impostazioni); }
+
+  // Profilo condiviso con anziano.html: sta in vicino.js (una sola fonte, dati inventati)
+  function leggiProfilo() { return Vicino.leggiProfilo(); }
+  function salvaProfilo(p) { Vicino.salvaProfilo(p); }
+  // Nomi delle persone, letti sempre dal profilo (NP = paziente, NF = familiare)
+  const NP = () => Vicino.persone().paziente.nome;
+  const NF = () => Vicino.persone().familiare.nome;
+  function eta(dataNascita) {
+    if (!dataNascita) return null;
+    const n = daStr(dataNascita), o = new Date();
+    let anni = o.getFullYear() - n.getFullYear();
+    if (o.getMonth() < n.getMonth() || (o.getMonth() === n.getMonth() && o.getDate() < n.getDate())) anni--;
+    return anni;
+  }
+  function iniziali(p) { return ((p.nome || "?")[0] + ((p.cognome || "")[0] || "")).toUpperCase(); }
+  function nomeCompleto(p) { return [p.nome, p.cognome].filter(Boolean).join(" ") || "Paziente"; }
+
+  // =========================================================
+  // 2. PARAMETRI E STATI
+  // =========================================================
+  // Parametri e stati: gli stessi di anziano.html (definiti una volta sola in vicino.js)
+  const ORDINE = Vicino.PARAMETRI.map(p => p.chiave);
+  const PARAM = Object.fromEntries(Vicino.PARAMETRI.map(p =>
+    [p.chiave, { nome: p.titolo, icona: p.icona, serie: p.serie, etichette: p.etichette, unita: p.unita }]));
+  const GRAVITA = { ok: 0, attenzione: 1, critico: 2 };
+  const TESTI_STATO = Vicino.TESTI_STATO;
+
+  function peggiore(a, b) { return GRAVITA[b] > GRAVITA[a] ? b : a; }
+  function statoDi(nome, m) { return PARAM[nome].serie.map(p => statoValore(p, m[p])).reduce(peggiore, "ok"); }
+  function valoreDi(nome, m) {
+    if (nome === "pressione") return m.sistolica + "/" + m.diastolica;
+    if (nome === "passi") return numeroIt(m.passi);
+    return String(m[nome]);
+  }
+  function unitaDi(nome) { return PARAM[nome].unita; }
+  function fasciaTesto(s) {
+    if (s.min !== null && s.max !== null) return s.min + "–" + s.max;
+    if (s.min !== null) return "almeno " + s.min;
+    if (s.max !== null) return "fino a " + s.max;
+    return "qualsiasi valore";
+  }
+  function fasciaDi(nome) { const ss = PARAM[nome].serie.map(p => SOGLIE[p]); return ss.map(fasciaTesto).join(" / ") + " " + PARAM[nome].unita; }
+  function pill(stato) { return stato ? `<span class="pill ${stato}">${TESTI_STATO[stato]}</span>` : `<span class="pill">Nessun dato</span>`; }
+
+  // La misura arriva dallo smartwatch? (campo facoltativo scritto da chi invia la misura)
+  function daOrologio(m) {
+    const f = [m.fonte, m.origine, m.source, m.dispositivo].filter(Boolean).join(" ").toLowerCase();
+    return /watch|orologio/.test(f);
+  }
+  function fonteDi(nome, m) {
+    if (daOrologio(m) && (nome === "battito" || nome === "passi")) return icona("i-orologio", "ic-s") + NOME_OROLOGIO;
+    return "Sensore simulato";
+  }
+
+  // =========================================================
+  // 3. NAVIGAZIONE TRA LE SCHEDE
+  // =========================================================
+  const VISTE = ["riepilogo", "andamenti", "avvisi", "impostazioni"];
+  const TITOLI = { riepilogo: "Riepilogo", andamenti: "Andamenti", avvisi: "Avvisi", impostazioni: "Impostazioni" };
+  let vistaCorrente = null;
+
+  function vaiA(vista, opzioni = {}) {
+    if (!VISTE.includes(vista)) vista = "riepilogo";
+    if (opzioni.parametro && PARAM[opzioni.parametro]) impostazioni.parametro = opzioni.parametro;
+    vistaCorrente = vista;
+    VISTE.forEach(v => { $("#vista-" + v).hidden = (v !== vista); });
+    $$(".tab").forEach(t => t.setAttribute("aria-current", t.dataset.vista === vista ? "page" : "false"));
+    document.title = TITOLI[vista] + " · Vicino – Familiare";
+    impostazioni.ultimaScheda = vista; salvaImpostazioni();
+    if (location.hash !== "#" + vista) history.replaceState(null, "", "#" + vista);
+    window.scrollTo(0, 0);
+    if (vista === "andamenti") renderAndamenti(true);
+    if (vista === "riepilogo") Object.values(sparkline).forEach(g => g.resize());
+    if (opzioni.focus !== false) $("#vista-" + vista + " .vista-titolo").focus({ preventScroll: true });
+  }
+  $$(".vista-titolo").forEach(h => h.setAttribute("tabindex", "-1"));
+  $$(".tab").forEach(t => t.addEventListener("click", () => vaiA(t.dataset.vista)));
+
+  // =========================================================
+  // 4. PAGINE INTERNE (sottopagine con "Indietro") e FOGLI DI CONFERMA
+  // =========================================================
+  const pila = [];
+  let elementoPrima = null;
+
+  function apriPagina(def) {
+    if (!pila.length) elementoPrima = document.activeElement;
+    pila.push(def);
+    mostraPagina();
+  }
+  function mostraPagina() {
+    const def = pila[pila.length - 1];
+    const el = $("#pagina");
+    $("#pagina-titolo").textContent = def.titolo;
+    $("#pagina-corpo").innerHTML = def.html();
+    if (def.monta) def.monta($("#pagina-corpo"));
+    el.scrollTop = 0;
+    // (anche se si riapre mentre la chiusura precedente sta ancora scorrendo via)
+    if (el.hidden) { el.hidden = false; requestAnimationFrame(() => el.classList.add("aperta")); }
+    else el.classList.add("aperta");
+    $("#app").inert = true; $("#barra-tab").inert = true;
+    document.body.classList.add("bloccato");
+    $("#pagina-indietro").focus({ preventScroll: true });
+  }
+  function ricaricaPagina() {
+    if (!pila.length) return;
+    const def = pila[pila.length - 1];
+    const el = $("#pagina"), y = el.scrollTop;
+    $("#pagina-corpo").innerHTML = def.html();
+    if (def.monta) def.monta($("#pagina-corpo"));
+    el.scrollTop = y;
+  }
+  function indietro() { pila.pop(); if (pila.length) mostraPagina(); else chiudiPagine(); }
+  function chiudiPagine() {
+    pila.length = 0;
+    const el = $("#pagina");
+    el.classList.remove("aperta");
+    $("#app").inert = false; $("#barra-tab").inert = false;
+    document.body.classList.remove("bloccato");
+    setTimeout(() => { if (!pila.length) el.hidden = true; }, 240);
+    if (elementoPrima && document.contains(elementoPrima)) elementoPrima.focus({ preventScroll: true });
+  }
+  $("#pagina-indietro").addEventListener("click", indietro);
+
+  // Foglio di conferma dentro la pagina (niente confirm() del browser)
+  let elementoPrimaFoglio = null;
+  function apriFoglio({ titolo, testo, azioni }) {
+    elementoPrimaFoglio = document.activeElement;
+    const c = $("#contenitore-foglio");
+    c.innerHTML = `<div class="velo" data-chiudi-foglio>
+        <div class="foglio" role="alertdialog" aria-modal="true" aria-labelledby="foglio-t" aria-describedby="foglio-d">
+          <h2 id="foglio-t">${esc(titolo)}</h2><p id="foglio-d">${esc(testo)}</p>
+          <div class="riga-azioni">${azioni.map((a, i) => a.href
+            ? `<a class="btn ${a.classe}" href="${esc(a.href)}" data-foglio="${i}">${a.testo}</a>`
+            : `<button class="btn ${a.classe}" data-foglio="${i}">${a.testo}</button>`).join("")}</div>
+        </div></div>`;
+    $("#app").inert = true; $("#barra-tab").inert = true; $("#pagina").inert = true;
+    c.onclick = e => {
+      const b = e.target.closest("[data-foglio]");
+      if (b) { const a = azioni[+b.dataset.foglio]; chiudiFoglio(); if (a.azione) a.azione(); return; }
+      if (e.target.hasAttribute("data-chiudi-foglio")) chiudiFoglio();
+    };
+    $$(".foglio [data-foglio]", c).pop().focus();   // il cursore parte su "Annulla", mai sull'azione
+  }
+  function chiudiFoglio() {
+    $("#contenitore-foglio").innerHTML = "";
+    $("#pagina").inert = false;
+    if (!pila.length) { $("#app").inert = false; $("#barra-tab").inert = false; }
+    if (elementoPrimaFoglio && document.contains(elementoPrimaFoglio)) elementoPrimaFoglio.focus({ preventScroll: true });
+  }
+  function chiedi112() {
+    apriFoglio({
+      titolo: "Chiamare il 112?",
+      testo: "Il 112 è il numero unico per le emergenze. Usalo solo se " + NP() + " ha bisogno di aiuto urgente.",
+      azioni: [
+        { testo: icona("i-telefono") + "Chiama il 112", classe: "btn-emergenza", href: "tel:112" },
+        { testo: "Annulla", classe: "btn-contorno" }
+      ]
+    });
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if ($("#contenitore-foglio").innerHTML) chiudiFoglio();
+    else if (pila.length) indietro();
+  });
+
+  // Clic "globali": pulsanti "?", chiamata al 112, collegamenti tra schede
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-aiuto],[data-chiedi112],[data-vai],[data-apri-andamento],[data-apri]");
+    if (!t) return;
+    if (t.dataset.aiuto) apriPagina(paginaAiuto(t.dataset.aiuto));
+    else if (t.hasAttribute("data-chiedi112")) chiedi112();
+    else if (t.dataset.apriAndamento) { if (pila.length) chiudiPagine(); vaiA("andamenti", { parametro: t.dataset.apriAndamento }); }
+    else if (t.dataset.vai) { if (pila.length) chiudiPagine(); vaiA(t.dataset.vai); }
+    else if (t.dataset.apri && PAGINE[t.dataset.apri]) apriPagina(PAGINE[t.dataset.apri]());
+  });
+
+  // =========================================================
+  // 5. SUONO PER I NUOVI AVVISI (Web Audio, nessun file)
+  // =========================================================
+  let audio = null;
+  document.addEventListener("pointerdown", () => {
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      else if (audio.state === "suspended") audio.resume();
+    } catch (e) { audio = null; }
+  }, { passive: true });
+  function beep(critico) {
+    if (!impostazioni.suoni || !audio) return;
+    const suona = (inizio, freq) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, inizio);
+      g.gain.exponentialRampToValueAtTime(0.18, inizio + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, inizio + 0.25);
+      o.connect(g); g.connect(audio.destination);
+      o.start(inizio); o.stop(inizio + 0.3);
+    };
+    const t = audio.currentTime;
+    suona(t, critico ? 880 : 660);
+    if (critico) suona(t + 0.35, 880);
+  }
+
+  // =========================================================
+  // 6. AVVISI: "Ho visto" (visti_familiare) e presa in carico (solo dall'ente)
+  // =========================================================
+  function leggiVisti() { const v = leggi("visti_familiare"); return Array.isArray(v) ? v : []; }
+  function segnaVisti(ids) {
+    const visti = leggiVisti();
+    ids.forEach(id => { if (!visti.includes(id)) visti.push(id); });
+    scrivi("visti_familiare", visti);
+  }
+  function avvisiFamiliare() { return alertPer("familiare").slice().reverse(); }   // più recenti in alto
+  function notificabile(a) { return a.livello === "critico" ? impostazioni.notificheCritici : impostazioni.notificheAttenzione; }
+  function daVedere() { const v = leggiVisti(); return avvisiFamiliare().filter(a => !v.includes(a.id)); }
+  function nomeAvviso(a) {
+    if (a.parametro === "sos") return "Richiesta di aiuto (SOS)";
+    const s = SOGLIE[a.parametro];
+    return (s ? s.nome : a.parametro) + (a.livello === "critico" ? " · critico" : " · attenzione");
+  }
+  function iconaAvviso(a) {
+    if (a.parametro === "sos") return "i-sos";
+    const p = ORDINE.find(n => PARAM[n].serie.includes(a.parametro));
+    return p ? PARAM[p].icona : "i-allerta";
+  }
+  function statoPresaInCarico(a) {
+    if (a.gestito) return `<span class="pill acqua">Preso in carico dal centro medico</span>`;
+    if ((a.destinatari || []).includes("ente")) return `<span class="pill info">Inviato al centro medico</span>`;
+    return "";
+  }
+
+  let avvisiConosciuti = null;
+  function controllaNuoviAvvisi() {
+    const tutti = avvisiFamiliare();
+    if (!avvisiConosciuti) { avvisiConosciuti = new Set(tutti.map(a => a.id)); return; }
+    const visti = leggiVisti();
+    const nuovi = tutti.filter(a => !avvisiConosciuti.has(a.id));
+    nuovi.forEach(a => avvisiConosciuti.add(a.id));
+    const daSegnalare = nuovi.filter(a => !visti.includes(a.id) && notificabile(a));
+    if (daSegnalare.length) beep(daSegnalare.some(a => a.livello === "critico"));
+  }
+
+  // =========================================================
+  // 7. RIEPILOGO
+  // =========================================================
+  const sparkline = {};
+
+  function creaCardParametri() {
+    $("#griglia-parametri").innerHTML = ORDINE.map(n => `
+      <article class="card card-param" id="card-${n}">
+        <div class="card-param-testa">
+          <span class="param-icona bg-${n}">${icona(PARAM[n].icona)}</span>
+          <h3>${PARAM[n].nome}</h3>
+          <button class="btn-aiuto" data-aiuto="${n}" aria-label="Cosa indica: ${PARAM[n].nome.toLowerCase()}">?</button>
+        </div>
+        <button class="card-param-corpo" data-apri-andamento="${n}" aria-label="Apri l'andamento: ${PARAM[n].nome.toLowerCase()}">
+          <div class="valore-riga">
+            <span class="valore" id="val-${n}">--</span><span class="unita">${esc(unitaDi(n))}</span>
+            <span class="trend" id="trend-${n}"></span>
+          </div>
+          <div class="meta"><span id="pill-${n}">${pill(null)}</span><span class="fonte" id="fonte-${n}"></span></div>
+          <p class="fascia">Limiti: ${esc(fasciaDi(n))}</p>
+          <div class="spark"><canvas id="spark-${n}" aria-hidden="true"></canvas><span class="spark-vuoto" id="spark-vuoto-${n}">Servono almeno 2 misure</span></div>
+        </button>
+      </article>`).join("");
+  }
+
+  function creaSparkline() {
+    if (typeof Chart === "undefined") {
+      ORDINE.forEach(n => { $("#spark-vuoto-" + n).textContent = "Grafico non disponibile senza internet"; });
+      return;
+    }
+    ORDINE.forEach(n => {
+      sparkline[n] = new Chart($("#spark-" + n), {
+        type: "line",
+        data: { labels: [], datasets: [] },
+        options: {
+          responsive: true, maintainAspectRatio: false, animation: false,
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          scales: { x: { display: false }, y: { display: false, grace: "10%" } },
+          elements: { point: { radius: 0 }, line: { tension: .35, borderWidth: 2 } }
+        }
+      });
+    });
+  }
+
+  function aggiornaSparkline(misure) {
+    const ultime = misure.slice(-20);
+    ORDINE.forEach(n => {
+      $("#spark-vuoto-" + n).hidden = ultime.length >= 2 || typeof Chart === "undefined";
+      const g = sparkline[n];
+      if (!g) return;
+      g.data.labels = ultime.map(m => m.timestamp);
+      g.data.datasets = PARAM[n].serie.map((p, i) => ({
+        data: ultime.map(m => m[p]),
+        borderColor: i === 0 ? colore("--azzurro") : colore("--acqua"),
+        pointRadius: ultime.map((m, k) => k === ultime.length - 1 ? 3.5 : 0),
+        pointBackgroundColor: ultime.map(m => colore(statoValore(p, m[p]) === "ok" ? "--ok" : statoValore(p, m[p]) === "attenzione" ? "--att" : "--crit")),
+        pointBorderWidth: 0
+      }));
+      g.update("none");
+    });
+  }
+
+  function trendHtml(nome, m, prec) {
+    if (!prec) return "";
+    const p = PARAM[nome].serie[0];
+    const diff = Math.round(m[p] - prec[p]);
+    const testoDiff = (diff > 0 ? "+" : "") + numeroIt(diff);
+    const id = diff > 0 ? "i-su" : diff < 0 ? "i-giu" : "i-uguale";
+    const parole = diff > 0 ? "in aumento" : diff < 0 ? "in calo" : "stabile";
+    return `${icona(id, "ic-s")}<span class="sr">${parole} rispetto alla misura precedente: </span>${diff === 0 ? "=" : testoDiff}`;
+  }
+
+  function azioniChiamata(p) {
+    const tel = telPulito(p.telefono);
+    const chiamaMaria = tel
+      ? `<a class="btn btn-primario" href="tel:${esc(tel)}">${icona("i-telefono")}Chiama ${esc(p.nome || "Maria")}</a>`
+      : `<button class="btn btn-primario" data-apri="profilo" data-manca-numero>${icona("i-telefono")}Chiama ${esc(p.nome || "Maria")}</button>`;
+    return chiamaMaria + `<button class="btn btn-emergenza" data-chiedi112>${icona("i-telefono")}Chiama il 112</button>`;
+  }
+
+  function renderRiepilogo() {
+    const misure = leggi("misure");
+    const m = misure[misure.length - 1] || null;
+    const prec = misure[misure.length - 2] || null;
+    const p = leggiProfilo();
+    const anni = eta(p.dataNascita);
+
+    $("#riepilogo-sotto").textContent = nomeCompleto(p) + (anni !== null ? ", " + anni + " anni" : "") +
+      " · " + (m ? "aggiornato " + tempoFa(m.timestamp) : "nessuna misura ancora");
+    $("#riepilogo-avatar").textContent = iniziali(p);
+    $("#azioni-rapide").innerHTML = azioniChiamata(p);
+
+    // Nomi e username: gli stessi che vede Maria nella sua app (da vicino.js)
+    const chi = Vicino.persone();
+    $$("[data-nome='paziente']").forEach(el => { el.textContent = chi.paziente.nome; });
+    $("#riepilogo-account").textContent = Vicino.handle(chi.paziente.username) + " · segui come " +
+      chi.familiare.nome + " (" + Vicino.handle(chi.familiare.username) + ")";
+
+    // Banner degli avvisi non ancora visti
+    const nuovi = daVedere().filter(notificabile);
+    if (nuovi.length) {
+      const critico = nuovi.some(a => a.livello === "critico");
+      const primo = nuovi[0];
+      $("#banner-avvisi").innerHTML = `
+        <div class="banner ${critico ? "critico" : ""}" role="alert">
+          ${icona(primo.parametro === "sos" ? "i-sos" : "i-allerta")}
+          <div class="banner-testo">
+            <p class="banner-titolo">${nuovi.length === 1 ? "Nuovo avviso" : nuovi.length + " nuovi avvisi"} · ${tempoFa(primo.timestamp)}</p>
+            <p class="banner-msg">${esc(primo.messaggio)}</p>
+            <div class="banner-azioni">
+              <button class="btn btn-primario btn-piccolo" id="banner-visto">Ho visto</button>
+              <button class="btn btn-contorno btn-piccolo" data-vai="avvisi">Vedi i dettagli</button>
+            </div>
+          </div>
+        </div>`;
+      $("#banner-visto").onclick = () => { segnaVisti(nuovi.map(a => a.id)); aggiorna(); toast("Avvisi segnati come visti"); };
+    } else {
+      $("#banner-avvisi").innerHTML = "";
+    }
+
+    // Stato generale
+    const sg = $("#stato-generale");
+    if (!m) {
+      sg.className = "card stato-generale";
+      sg.innerHTML = `<div class="stato-cerchio">${icona("i-sveglia", "ic-l")}</div>
+        <div><p class="stato-titolo">Nessuna misura ancora</p>
+        <p class="stato-testo">Le misure di ${esc(p.nome || "Maria")} compariranno qui. Per provare usa gli strumenti demo in fondo alla pagina.</p></div>`;
+    } else {
+      const stati = ORDINE.map(n => statoDi(n, m));
+      const crit = stati.filter(s => s === "critico").length;
+      const att = stati.filter(s => s === "attenzione").length;
+      const tipo = crit ? "critico" : att ? "attenzione" : "ok";
+      let titolo, testo;
+      if (crit) {
+        titolo = crit === 1 ? "1 valore critico" : crit + " valori critici";
+        testo = "Il centro medico è stato avvisato" + (att ? " (e " + att + (att === 1 ? " valore" : " valori") + " da controllare)" : "") + ". Chiama " + (p.nome || "Maria") + " per sapere come sta.";
+      } else if (att) {
+        titolo = att === 1 ? "1 valore da controllare" : att + " valori da controllare";
+        testo = "Fuori dai limiti impostati dal medico. Ultima misura alle " + soloOra(m.timestamp) + ".";
+      } else {
+        titolo = "Tutto nei limiti";
+        testo = "Ultima misura alle " + soloOra(m.timestamp) + ", " + tempoFa(m.timestamp) + ".";
+      }
+      sg.className = "card stato-generale " + tipo;
+      sg.innerHTML = `<div class="stato-cerchio">${icona(tipo === "ok" ? "i-cerchio-ok" : "i-allerta", "ic-l")}</div>
+        <div><p class="stato-titolo">${titolo}</p><p class="stato-testo">${esc(testo)}</p></div>`;
+    }
+
+    // Card dei parametri
+    ORDINE.forEach(n => {
+      const card = $("#card-" + n);
+      if (!m) {
+        $("#val-" + n).textContent = "--";
+        $("#trend-" + n).innerHTML = "";
+        $("#pill-" + n).innerHTML = pill(null);
+        $("#fonte-" + n).innerHTML = "";
+        card.className = "card card-param";
+        return;
+      }
+      const stato = statoDi(n, m);
+      $("#val-" + n).textContent = valoreDi(n, m);
+      $("#trend-" + n).innerHTML = trendHtml(n, m, prec);
+      $("#pill-" + n).innerHTML = pill(stato);
+      $("#fonte-" + n).innerHTML = fonteDi(n, m);
+      card.className = "card card-param " + stato;
+    });
+    aggiornaSparkline(misure);
+
+    // Riepilogo di oggi (si può spegnere nelle Notifiche)
+    if (impostazioni.riepilogo) {
+      const oggi = oggiStr();
+      const misureOggi = misure.filter(x => dataStr(new Date(x.timestamp)) === oggi).length;
+      const avvisiOggi = avvisiFamiliare().filter(a => dataStr(new Date(a.timestamp)) === oggi).length;
+      const pmOggi = leggiPromemoria().filter(x => valeIlGiorno(x, oggi));
+      const pmFatti = pmOggi.filter(x => x.fatti && x.fatti[oggi]).length;
+      $("#blocco-oggi").innerHTML = `
+        <div class="titolo-sezione"><h2>Oggi</h2></div>
+        <div class="tessere">
+          <div class="tessera"><b>${misureOggi}</b><span>misure</span></div>
+          <div class="tessera"><b>${avvisiOggi}</b><span>avvisi</span></div>
+          <div class="tessera"><b>${pmFatti}/${pmOggi.length}</b><span>promemoria fatti</span></div>
+        </div>`;
+    } else {
+      $("#blocco-oggi").innerHTML = "";
+    }
+  }
+
+  // =========================================================
+  // 8. ANDAMENTI
+  // =========================================================
+  const PERIODI = { giorno: 1, settimana: 7, mese: 30 };
+  let graficoGrande = null;
+  let misureMostrate = 30;
+
+  // Disegna le fasce colorate delle soglie dietro al grafico
+  const pluginFasce = {
+    id: "fasce",
+    beforeDatasetsDraw(chart, args, opzioni) {
+      const s = opzioni && opzioni.soglia;
+      if (!s) return;
+      const { ctx, chartArea: a, scales: { y } } = chart;
+      const banda = (da, a2, col) => {
+        const lo = Math.max(da, y.min), hi = Math.min(a2, y.max);
+        if (hi <= lo) return;
+        const y1 = y.getPixelForValue(hi), y2 = y.getPixelForValue(lo);
+        ctx.fillStyle = col; ctx.fillRect(a.left, y1, a.right - a.left, y2 - y1);
+      };
+      const INF = 1e9;
+      const rosso = "rgba(177,67,45,.08)", arancio = "rgba(217,154,22,.13)", verde = "rgba(46,122,85,.08)";
+      ctx.save();
+      if (s.critMin !== null) banda(-INF, s.critMin, rosso);
+      if (s.min !== null) banda(s.critMin !== null ? s.critMin : -INF, s.min, arancio);
+      banda(s.min !== null ? s.min : -INF, s.max !== null ? s.max : INF, verde);
+      if (s.max !== null) banda(s.max, s.critMax !== null ? s.critMax : INF, arancio);
+      if (s.critMax !== null) banda(s.critMax, INF, rosso);
+      ctx.restore();
+    }
+  };
+
+  function misureNelPeriodo() {
+    const limite = Date.now() - PERIODI[impostazioni.periodo] * 24 * 3600 * 1000;
+    return leggi("misure").filter(m => new Date(m.timestamp).getTime() >= limite);
+  }
+  function etichettaTempo(iso) {
+    const d = new Date(iso);
+    if (impostazioni.periodo === "giorno") return soloOra(iso);
+    if (impostazioni.periodo === "settimana") return d.toLocaleDateString("it-IT", { weekday: "short" }) + " " + soloOra(iso);
+    return d.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" });
+  }
+
+  function renderAndamenti(forza) {
+    const nome = impostazioni.parametro, cfg = PARAM[nome];
+    $("#scelta-param").innerHTML = ORDINE.map(n =>
+      `<button data-param="${n}" aria-pressed="${n === nome}">${icona(PARAM[n].icona, "ic-s")}${n === "passi" ? "Passi" : PARAM[n].nome}</button>`).join("");
+    $$("#scelta-periodo button").forEach(b => b.setAttribute("aria-pressed", b.dataset.periodo === impostazioni.periodo));
+
+    const dati = misureNelPeriodo();
+    const nomePeriodo = { giorno: "ultime 24 ore", settimana: "ultimi 7 giorni", mese: "ultimi 30 giorni" }[impostazioni.periodo];
+    $("#andamenti-intesta").innerHTML = `
+      <div class="card-param-testa" style="padding:0 0 var(--sp-3)">
+        <span class="param-icona bg-${nome}">${icona(cfg.icona)}</span>
+        <h3>${cfg.nome === "Passi oggi" ? "Passi" : cfg.nome} <span class="unita" style="font-size:14px">· ${esc(unitaDi(nome))} · ${nomePeriodo}</span></h3>
+        <button class="btn-aiuto" data-aiuto="${nome}" aria-label="Cosa indica: ${cfg.nome.toLowerCase()}">?</button>
+      </div>`;
+
+    // Grafico grande
+    const contenitore = $("#contenitore-grande");
+    if (typeof Chart === "undefined") {
+      contenitore.innerHTML = `<div class="vuoto" style="height:100%;display:grid;place-items:center">Grafico non disponibile: serve la connessione a internet.</div>`;
+    } else if (!dati.length) {
+      if (graficoGrande) { graficoGrande.destroy(); graficoGrande = null; }
+      contenitore.innerHTML = `<div class="vuoto" style="height:100%;display:grid;place-items:center">${icona("i-grafico")}<div><b>Nessuna misura in questo periodo</b>Prova con un periodo più lungo.</div></div>`;
+    } else {
+      if (!$("#grafico-grande")) contenitore.innerHTML = `<canvas id="grafico-grande" role="img"></canvas>`;
+      const tela = $("#grafico-grande");
+      tela.setAttribute("aria-label", `Grafico ${cfg.nome}, ${dati.length} misure, ${nomePeriodo}`);
+      const colori = [colore("--azzurro"), colore("--acqua")];
+      const datasets = cfg.serie.map((p, i) => ({
+        label: cfg.etichette ? cfg.etichette[i] : cfg.nome,
+        data: dati.map(m => m[p]),
+        borderColor: colori[i], backgroundColor: colori[i],
+        borderWidth: 2.5, tension: .3, pointRadius: dati.length > 40 ? 2 : 4, pointBorderWidth: 0,
+        pointBackgroundColor: dati.map(m => colore({ ok: "--ok", attenzione: "--att", critico: "--crit" }[statoValore(p, m[p])]))
+      }));
+      // seconda serie (pressione minima): limiti come linee tratteggiate
+      if (cfg.serie[1]) {
+        const s2 = SOGLIE[cfg.serie[1]];
+        [s2.min, s2.max].forEach(v => { if (v !== null) datasets.push({ label: "limite", data: dati.map(() => v), borderColor: colori[1] + "88", borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0 }); });
+      }
+      const tutti = [];
+      cfg.serie.forEach(p => { dati.forEach(m => tutti.push(m[p])); const s = SOGLIE[p]; if (s.min !== null) tutti.push(s.min); if (s.max !== null) tutti.push(s.max); });
+      const minY = Math.min(...tutti), maxY = Math.max(...tutti), margine = (maxY - minY) * .12 || 10;
+      if (graficoGrande) graficoGrande.destroy();
+      graficoGrande = new Chart(tela, {
+        type: "line",
+        data: { labels: dati.map(m => etichettaTempo(m.timestamp)), datasets },
+        plugins: [pluginFasce],
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          animation: forza && !matchMedia("(prefers-reduced-motion: reduce)").matches ? { duration: 300 } : false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { display: false },
+            fasce: { soglia: SOGLIE[cfg.serie[0]] },
+            tooltip: { filter: v => v.dataset.label !== "limite" }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 6, color: colore("--testo-2"), maxRotation: 0 } },
+            y: { min: Math.max(0, Math.floor(minY - margine)), max: Math.ceil(maxY + margine), grid: { color: "#EEEFF4" }, ticks: { maxTicksLimit: 6, color: colore("--testo-2") } }
+          }
+        }
+      });
+    }
+
+    // Legenda
+    $("#legenda-grande").innerHTML =
+      (cfg.serie[1] ? `<span><i class="quadratino" style="background:var(--azzurro)"></i>Massima</span><span><i class="quadratino" style="background:var(--acqua)"></i>Minima (limiti tratteggiati)</span>` : "") +
+      `<span><i class="quadratino" style="background:rgba(46,122,85,.25)"></i>Nei limiti</span>
+       <span><i class="quadratino" style="background:rgba(217,154,22,.35)"></i>Attenzione</span>
+       <span><i class="quadratino" style="background:rgba(177,67,45,.25)"></i>Critico</span>`;
+
+    // Statistiche
+    if (!dati.length) {
+      $("#andamenti-statistiche").innerHTML = `<p class="vista-sotto" style="margin:0">Le statistiche compariranno con le prime misure del periodo.</p>`;
+    } else {
+      const nei = dati.filter(m => statoDi(nome, m) === "ok").length;
+      let html = "";
+      cfg.serie.forEach((p, i) => {
+        const v = dati.map(m => m[p]);
+        const media = Math.round(v.reduce((a, b) => a + b, 0) / v.length);
+        if (cfg.serie.length > 1) html += `<p class="stat-serie">${cfg.etichette[i]}</p>`;
+        html += `<div class="statistiche">
+          <div class="stat"><span>Minimo</span><b>${numeroIt(Math.min(...v))}</b></div>
+          <div class="stat"><span>Massimo</span><b>${numeroIt(Math.max(...v))}</b></div>
+          <div class="stat"><span>Media</span><b>${numeroIt(media)}</b></div></div>`;
+      });
+      html += `<div class="statistiche" style="margin-top:var(--sp-2)">
+        <div class="stat"><span>Misure</span><b>${dati.length}</b></div>
+        <div class="stat" style="grid-column:span 2"><span>Nei limiti</span><b>${Math.round(nei / dati.length * 100)}%</b> <span style="display:inline">(${nei} su ${dati.length})</span></div></div>
+        <p class="gruppo-nota" style="margin:var(--sp-3) 0 0">Limiti: ${esc(fasciaDi(nome))}, impostati dal medico curante.</p>`;
+      $("#andamenti-statistiche").innerHTML = html;
+    }
+
+    // Elenco delle misure
+    const elenco = dati.slice().reverse();
+    if (!elenco.length) {
+      $("#andamenti-misure").innerHTML = `<div class="vuoto">${icona("i-lista")}<b>Nessuna misura</b>Nessuna misura negli ${nomePeriodo}.</div>`;
+    } else {
+      $("#andamenti-misure").innerHTML = `<div class="gruppo misure-lista">` + elenco.slice(0, misureMostrate).map(m => `
+        <div class="riga">
+          <div class="riga-testo"><b>${esc(formattaOra(m.timestamp))}</b><small>${daOrologio(m) && (nome === "battito" || nome === "passi") ? NOME_OROLOGIO : "Sensore simulato"}</small></div>
+          <span class="valore-piccolo">${esc(valoreDi(nome, m))}</span>
+          ${pill(statoDi(nome, m))}
+        </div>`).join("") + `</div>` +
+        (elenco.length > misureMostrate ? `<button class="btn btn-contorno btn-blocco" id="mostra-altre" style="margin-top:var(--sp-3)">Mostra altre ${Math.min(30, elenco.length - misureMostrate)}</button>` : "");
+      const altre = $("#mostra-altre");
+      if (altre) altre.onclick = () => { misureMostrate += 30; renderAndamenti(); };
+    }
+  }
+
+  $("#scelta-param").addEventListener("click", e => {
+    const b = e.target.closest("[data-param]"); if (!b) return;
+    impostazioni.parametro = b.dataset.param; misureMostrate = 30; salvaImpostazioni(); renderAndamenti(true);
+  });
+  $("#scelta-periodo").addEventListener("click", e => {
+    const b = e.target.closest("[data-periodo]"); if (!b) return;
+    impostazioni.periodo = b.dataset.periodo; misureMostrate = 30; salvaImpostazioni(); renderAndamenti(true);
+  });
+
+  // =========================================================
+  // 9. AVVISI
+  // =========================================================
+  let filtroAvvisi = "tutti";
+
+  function renderAvvisi() {
+    const tutti = avvisiFamiliare();
+    const visti = leggiVisti();
+    const nonVisti = tutti.filter(a => !visti.includes(a.id));
+    const conta = { tutti: tutti.length, davedere: nonVisti.length, attenzione: tutti.filter(a => a.livello === "attenzione").length, critico: tutti.filter(a => a.livello === "critico").length };
+    const nomi = { tutti: "Tutti", davedere: "Da vedere", attenzione: "Attenzione", critico: "Critici" };
+    $$("#filtro-avvisi button").forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.filtro === filtroAvvisi);
+      b.textContent = nomi[b.dataset.filtro] + (conta[b.dataset.filtro] ? " " + conta[b.dataset.filtro] : "");
+    });
+
+    // badge sulla scheda
+    const daNotificare = nonVisti.filter(notificabile).length;
+    const badge = $("#badge-avvisi");
+    badge.hidden = !daNotificare;
+    badge.textContent = daNotificare > 9 ? "9+" : daNotificare;
+    $(".tab[data-vista='avvisi']").setAttribute("aria-label", "Avvisi" + (daNotificare ? ", " + daNotificare + " da vedere" : ""));
+
+    $("#avvisi-azioni").innerHTML = nonVisti.length
+      ? `<button class="btn btn-secondario btn-piccolo" id="segna-tutti">${icona("i-spunta", "ic-s")}Segna tutti come visti</button>` : "";
+    const st = $("#segna-tutti");
+    if (st) st.onclick = () => { segnaVisti(nonVisti.map(a => a.id)); aggiorna(); toast("Tutti gli avvisi sono stati segnati come visti"); };
+
+    const filtrati = tutti.filter(a =>
+      filtroAvvisi === "tutti" ? true : filtroAvvisi === "davedere" ? !visti.includes(a.id) : a.livello === filtroAvvisi);
+
+    if (!filtrati.length) {
+      const testi = {
+        tutti: ["Nessun avviso", "Quando un valore esce dai limiti o " + NP() + " chiede aiuto, lo vedrai qui."],
+        davedere: ["Hai visto tutto", "Non ci sono avvisi nuovi."],
+        attenzione: ["Nessun avviso di attenzione", ""],
+        critico: ["Nessun avviso critico", ""]
+      }[filtroAvvisi];
+      $("#avvisi-lista").innerHTML = `<div class="vuoto">${icona("i-campana")}<b>${testi[0]}</b>${testi[1]}</div>`;
+      return;
+    }
+    $("#avvisi-lista").innerHTML = `<ul class="gruppo lista-avvisi">` + filtrati.map(a => {
+      const nuovo = !visti.includes(a.id);
+      return `<li><button class="avviso" data-avviso="${esc(a.id)}" aria-label="${esc(nomeAvviso(a))}, ${esc(tempoFa(a.timestamp))}${nuovo ? ", da vedere" : ""}">
+        <span class="avviso-icona ${a.livello === "critico" ? "critico" : ""}">${icona(iconaAvviso(a))}</span>
+        <span class="avviso-corpo">
+          <span class="avviso-titolo">${nuovo ? '<span class="punto-nuovo" aria-hidden="true"></span>' : ""}${esc(nomeAvviso(a))}</span>
+          <span class="avviso-msg" style="display:block">${esc(a.messaggio)}</span>
+          <span class="meta" style="margin-top:0">${pill(a.livello)}${statoPresaInCarico(a)}<span class="avviso-ora">${esc(tempoFa(a.timestamp))}</span></span>
+        </span>
+        ${icona("i-chevron", "chevron")}
+      </button></li>`;
+    }).join("") + `</ul>`;
+  }
+
+  $("#filtro-avvisi").addEventListener("click", e => {
+    const b = e.target.closest("[data-filtro]"); if (!b) return;
+    filtroAvvisi = b.dataset.filtro; renderAvvisi();
+  });
+  $("#avvisi-lista").addEventListener("click", e => {
+    const b = e.target.closest("[data-avviso]"); if (!b) return;
+    apriPagina(paginaAvviso(b.dataset.avviso));
+  });
+
+  function paginaAvviso(id) {
+    return {
+      titolo: "Dettaglio avviso", vivo: true,
+      html() {
+        const a = avvisiFamiliare().find(x => x.id === id);
+        if (!a) return `<div class="vuoto"><b>Avviso non più disponibile</b>I dati potrebbero essere stati azzerati.</div>`;
+        const visto = leggiVisti().includes(a.id);
+        const s = SOGLIE[a.parametro];
+        const p = ORDINE.find(n => PARAM[n].serie.includes(a.parametro));
+        const a112 = a.livello === "critico";
+        return `
+          <div class="card" style="text-align:center">
+            <span class="avviso-icona ${a.livello === "critico" ? "critico" : ""}" style="margin:0 auto var(--sp-2);width:56px;height:56px">${icona(iconaAvviso(a), "ic-l")}</span>
+            <h3 style="margin:0">${esc(nomeAvviso(a))}</h3>
+            ${s ? `<div class="dettaglio-valore">${esc(a.valore)} <span class="unita" style="font-size:18px">${esc(s.unita)}</span></div>` : ""}
+            <div class="meta" style="justify-content:center">${pill(a.livello)}${statoPresaInCarico(a)}</div>
+          </div>
+          <p class="gruppo-titolo">Dettagli</p>
+          <div class="gruppo"><table class="tabella">
+            <tr><th>Messaggio</th><td>${esc(a.messaggio)}</td></tr>
+            <tr><th>Quando</th><td>${esc(formattaOra(a.timestamp))} (${esc(tempoFa(a.timestamp))})</td></tr>
+            ${s ? `<tr><th>Limiti impostati</th><td>${esc(fasciaTesto(s))} ${esc(s.unita)}</td></tr>` : ""}
+            <tr><th>Inviato a</th><td>${(a.destinatari || []).includes("ente") ? "Te e il centro medico" : "Solo a te"}</td></tr>
+            <tr><th>Centro medico</th><td>${a.gestito ? "Ha preso in carico l'avviso" : (a.destinatari || []).includes("ente") ? "Non ancora preso in carico" : "Non coinvolto (livello attenzione)"}</td></tr>
+            <tr><th>Visto da te</th><td>${visto ? "Sì" : "Non ancora"}</td></tr>
+          </table></div>
+          <div class="riga-azioni" style="margin-top:var(--sp-4);flex-direction:column">
+            ${visto ? "" : `<button class="btn btn-primario btn-blocco" data-azione="visto">${icona("i-spunta")}Ho visto</button>`}
+            ${azioniChiamata(leggiProfilo()).replace(/class="btn /g, 'class="btn btn-blocco ')}
+            ${p ? `<button class="btn btn-contorno btn-blocco" data-apri-andamento="${p}">Vedi l'andamento</button>` : ""}
+            ${p ? `<button class="btn btn-contorno btn-blocco" data-aiuto="${p}">Cosa indica questo valore</button>` : ""}
+          </div>
+          ${a112 ? `<p class="avvertenza">Per un valore critico il centro medico riceve l'avviso e lo valuta. Se ${esc(NP())} non risponde o sta male, chiama il 112.</p>` : ""}`;
+      },
+      monta(corpo) {
+        const b = $("[data-azione='visto']", corpo);
+        if (b) b.onclick = () => { segnaVisti([id]); aggiorna(); ricaricaPagina(); toast("Avviso segnato come visto"); };
+      }
+    };
+  }
+
+  // =========================================================
+  // 10. SPIEGAZIONI DEI PARAMETRI ("?") — informazioni generali, nessuna indicazione di cura
+  // =========================================================
+  const INFO = {
+    glicemia: {
+      cose: "È la quantità di zucchero (glucosio) nel sangue. Il corpo lo usa come energia. Durante la giornata cambia: sale dopo i pasti e scende col digiuno o l'attività.",
+      alto: ["Sete forte e bocca secca", "Bisogno di urinare spesso", "Stanchezza, vista annebbiata"],
+      basso: ["Sudore freddo e tremore", "Fame improvvisa, nervosismo", "Confusione o sonnolenza"],
+      medico: "Se il valore resta fuori dai limiti per più misure, o se " + NP() + " non si sente bene, contatta il medico curante.",
+      urgente: "Chiama il 112 se " + NP() + " è confusa, non risponde, sviene o ha difficoltà a parlare."
+    },
+    battito: {
+      cose: "È il numero di battiti del cuore in un minuto. A riposo è più basso; sale con il movimento, l'agitazione o la febbre.",
+      alto: ["Cuore che batte forte o veloce (palpitazioni)", "Fiato corto, giramenti di testa"],
+      basso: ["Debolezza e stanchezza", "Giramenti di testa, sensazione di svenimento"],
+      medico: "Se il battito resta fuori dai limiti anche a riposo, contatta il medico curante.",
+      urgente: "Chiama il 112 se " + NP() + " ha dolore al petto, fatica a respirare o perde i sensi."
+    },
+    pressione: {
+      cose: "È la forza con cui il sangue spinge sulle arterie. Si indica con due numeri: la massima (quando il cuore batte) e la minima (tra un battito e l'altro), ad esempio 130/80.",
+      alto: ["Spesso non dà segnali: per questo si misura", "Mal di testa, ronzii alle orecchie"],
+      basso: ["Giramenti di testa quando ci si alza", "Debolezza, vista che si oscura, rischio di cadute"],
+      medico: "Se la pressione resta fuori dai limiti per più misure, contatta il medico curante.",
+      urgente: "Chiama il 112 se " + NP() + " ha la bocca storta, un braccio debole, parla in modo confuso o ha dolore al petto."
+    },
+    passi: {
+      cose: "Conta i passi fatti durante la giornata. Non è un valore medico, ma aiuta a capire quanto " + NP() + " si muove. Muoversi ogni giorno fa bene a ogni età.",
+      alto: ["Tanti passi non sono un problema: vuol dire che è attiva"],
+      basso: ["Potrebbe essere stanca o non sentirsi bene", "Potrebbe essere caduta e non riuscire ad alzarsi"],
+      medico: "Se " + NP() + " si muove molto meno del solito per più giorni, parlane con il medico curante.",
+      urgente: "Se pensi che sia caduta e non riesci a contattarla, chiama il 112."
+    }
+  };
+
+  function righeSoglia(p) {
+    const s = SOGLIE[p];
+    const fuori = (a, b) => [a !== null ? "sotto " + a : null, b !== null ? "sopra " + b : null].filter(Boolean).join(" o ");
+    const att = fuori(s.min, s.max), crit = fuori(s.critMin, s.critMax);
+    return `<div class="riga-soglia">${pill("ok")}<span>${esc(fasciaTesto(s))} ${esc(s.unita)}</span></div>` +
+      (att ? `<div class="riga-soglia">${pill("attenzione")}<span>${esc(att)} ${esc(s.unita)}</span></div>` : "") +
+      `<div class="riga-soglia">${pill("critico")}<span>${crit ? esc(crit) + " " + esc(s.unita) : "nessuna soglia critica"}</span></div>`;
+  }
+
+  function paginaAiuto(nome) {
+    const info = INFO[nome], cfg = PARAM[nome];
+    return {
+      titolo: nome === "passi" ? "Passi" : cfg.nome,
+      html() {
+        const p = leggiProfilo();
+        return `
+          <div class="blocco-info"><h3>Che cos'è</h3><p>${esc(info.cose)}</p></div>
+          <div class="blocco-info"><h3>Limiti impostati dal medico</h3>
+            ${cfg.serie.map(s => (cfg.serie.length > 1 ? `<p><b>${esc(SOGLIE[s].nome)}</b></p>` : "") + righeSoglia(s)).join("")}
+            <p class="gruppo-nota" style="margin:var(--sp-2) 0 0">Nel prototipo sono valori dimostrativi. In un uso reale li stabilisce il medico curante per la singola persona.</p>
+          </div>
+          <div class="blocco-info"><h3>Se è alto: possibili segnali</h3><ul>${info.alto.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="blocco-info"><h3>Se è basso: possibili segnali</h3><ul>${info.basso.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="blocco-info" style="border-left:5px solid var(--acqua)"><h3>Cosa fare</h3><ul>
+            <li>Chiama ${esc(p.nome || "Maria")} e chiedile come si sente.</li>
+            <li>Ricorda che deve seguire le indicazioni che le ha dato il suo medico.</li>
+            <li>${esc(info.medico)}</li></ul></div>
+          <div class="blocco-info" style="border-left:5px solid var(--corallo-scuro)"><h3>Quando chiamare il 112</h3><p>${esc(info.urgente)}</p></div>
+          <p class="avvertenza"><b>Informazioni generali, non sostituiscono il parere medico.</b> Vicino non fa diagnosi e non dà indicazioni su farmaci o cure.</p>
+          <p class="gruppo-nota" style="margin:0 0 var(--sp-4)">Per approfondire usa fonti istituzionali: Ministero della Salute (salute.gov.it) e Istituto Superiore di Sanità (issalute.it).</p>
+          <div class="riga-azioni" style="flex-direction:column">${azioniChiamata(p).replace(/class="btn /g, 'class="btn btn-blocco ')}</div>`;
+      }
+    };
+  }
+
+  // =========================================================
+  // 11. IMPOSTAZIONI
+  // =========================================================
+  function riga({ icona: ic, colore: col, titolo, sotto, valore, apri, href, extra }) {
+    const dentro = `<span class="riga-icona" style="background:${col}">${icona(ic)}</span>
+      <span class="riga-testo"><b>${titolo}</b>${sotto ? `<small>${sotto}</small>` : ""}</span>
+      ${valore ? `<span class="riga-valore">${valore}</span>` : ""}${extra || ""}`;
+    if (href) return `<a class="riga" href="${esc(href)}">${dentro}</a>`;
+    if (apri) return `<button class="riga" data-apri="${apri}">${dentro}${icona("i-chevron", "chevron")}</button>`;
+    return `<div class="riga">${dentro}</div>`;
+  }
+  function rigaInterruttore(chiave, ic, col, titolo, sotto) {
+    return `<label class="riga" style="cursor:pointer"><span class="riga-icona" style="background:${col}">${icona(ic)}</span>
+      <span class="riga-testo"><b>${titolo}</b>${sotto ? `<small>${sotto}</small>` : ""}</span>
+      <input type="checkbox" class="interruttore" role="switch" data-imposta="${chiave}" ${impostazioni[chiave] ? "checked" : ""}></label>`;
+  }
+
+  function statoOrologio() {
+    const misure = leggi("misure").filter(daOrologio);
+    const ultima = misure[misure.length - 1];
+    if (!ultima) return { collegato: false, testo: "In attesa di dati" };
+    const minuti = (Date.now() - new Date(ultima.timestamp).getTime()) / 60000;
+    return { collegato: minuti < 60, testo: (minuti < 60 ? "Collegato · " : "Nessun dato recente · ") + "ultima sincronizzazione " + tempoFa(ultima.timestamp), ultima };
+  }
+
+  function renderImpostazioni() {
+    const p = leggiProfilo(), chi = Vicino.persone();
+    const anni = eta(p.dataNascita);
+    const orologio = statoOrologio();
+    $("#impostazioni-corpo").innerHTML = `
+      <button class="card riga" data-apri="profilo" style="border-radius:var(--r-l);min-height:88px">
+        <span class="avatar">${esc(iniziali(p))}</span>
+        <span class="riga-testo"><b style="font-size:19px">${esc(nomeCompleto(p))}</b>
+          <small>${anni !== null ? anni + " anni · " : ""}Profilo del paziente${p.esempio ? " · dati di esempio" : ""}</small></span>
+        ${icona("i-chevron", "chevron")}
+      </button>
+
+      <p class="gruppo-titolo">Account</p>
+      <div class="gruppo">
+        ${riga({ icona: "i-persona", colore: "var(--acqua)", titolo: esc(chi.familiare.nome) + " · sei tu", sotto: esc(Vicino.handle(chi.familiare.username) + " · " + chi.familiare.relazione) })}
+        ${riga({ icona: "i-persona", colore: "var(--azzurro)", titolo: esc(chi.paziente.nome), sotto: esc(Vicino.handle(chi.paziente.username)) + " · collegata alla tua app" })}
+        ${riga({ icona: "i-scudo", colore: "var(--testo-2)", titolo: "Codice famiglia", valore: esc(chi.codice) })}
+      </div>
+      <p class="gruppo-nota">Gli stessi username compaiono nel Profilo dell'app di ${esc(chi.paziente.nome)}.</p>
+
+      <p class="gruppo-titolo">Paziente</p>
+      <div class="gruppo">
+        ${riga({ icona: "i-persona", colore: "var(--azzurro)", titolo: "Profilo del paziente", sotto: "Scheda medica condivisa con l'app di " + esc(NP()), apri: "profilo" })}
+        ${riga({ icona: "i-contatti", colore: "var(--acqua)", titolo: "Contatti di emergenza", valore: String(p.contatti.length), apri: "contatti" })}
+        ${riga({ icona: "i-centro", colore: "var(--azzurro-scuro)", titolo: "Centro medico collegato", sotto: esc(p.centro.nome || "Non indicato"), apri: "centro" })}
+      </div>
+
+      <p class="gruppo-titolo">Notifiche</p>
+      <div class="gruppo">
+        ${rigaInterruttore("notificheAttenzione", "i-allerta", "var(--att-scuro)", "Avvisi di attenzione", "Valori fuori dai limiti")}
+        ${rigaInterruttore("notificheCritici", "i-sos", "var(--crit)", "Avvisi critici", "Consigliato: sempre attivo")}
+        ${rigaInterruttore("suoni", "i-campana", "var(--corallo-scuro)", "Suoni", "Un breve segnale quando arriva un avviso")}
+        ${rigaInterruttore("riepilogo", "i-lista", "var(--acqua)", "Riepilogo giornaliero", "Misure, avvisi e promemoria di oggi nel Riepilogo")}
+      </div>
+      <p class="gruppo-nota">Gli avvisi restano sempre visibili nella scheda Avvisi: questi interruttori regolano banner, contatore e suoni.</p>
+
+      <p class="gruppo-titolo">Salute</p>
+      <div class="gruppo">
+        ${riga({ icona: "i-cursori", colore: "var(--azzurro)", titolo: "Soglie dei parametri", sotto: "Impostate dal medico curante", apri: "soglie" })}
+      </div>
+
+      <p class="gruppo-titolo">Dispositivi e fonti dati</p>
+      <div class="gruppo">
+        ${riga({ icona: "i-orologio", colore: "var(--testo)", titolo: NOME_OROLOGIO, sotto: "Battito, passi · " + esc(orologio.testo), apri: "dispositivi" })}
+        ${riga({ icona: "i-dispositivi", colore: "var(--testo-2)", titolo: "Glicemia e pressione", sotto: "Simulate nel prototipo", apri: "dispositivi" })}
+      </div>
+
+      <p class="gruppo-titolo">Dati e privacy</p>
+      <div class="gruppo">
+        ${riga({ icona: "i-scudo", colore: "var(--acqua-scuro)", titolo: "Dati e privacy", sotto: "Dove sono i dati, esporta, elimina", apri: "privacy" })}
+      </div>
+
+      <p class="gruppo-titolo">Informazioni</p>
+      <div class="gruppo">
+        ${riga({ icona: "i-info", colore: "var(--azzurro)", titolo: "Informazioni su Vicino", valore: VERSIONE, apri: "informazioni" })}
+        ${riga({ icona: "i-documento", colore: "var(--testo-2)", titolo: "Termini d'uso", apri: "termini" })}
+        ${riga({ icona: "i-scudo", colore: "var(--testo-2)", titolo: "Informativa privacy", apri: "informativa" })}
+        ${riga({ icona: "i-codice", colore: "var(--testo-2)", titolo: "Licenze open source", apri: "licenze" })}
+      </div>
+
+      <div class="piede">
+        <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>
+        <b>Vicino</b> · versione ${VERSIONE} (prototipo)<br>
+        Prototipo dimostrativo: non è un dispositivo medico e non sostituisce il medico.<br>
+        © 2026 Team Vicino · Codice: PolyForm Noncommercial 1.0.0 · Testi: CC BY-NC 4.0
+      </div>`;
+  }
+
+  $("#impostazioni-corpo").addEventListener("change", e => {
+    const t = e.target.closest("[data-imposta]"); if (!t) return;
+    impostazioni[t.dataset.imposta] = t.checked; salvaImpostazioni();
+    toast((t.checked ? "Attivato: " : "Disattivato: ") + t.closest(".riga").querySelector("b").textContent);
+    aggiorna();
+  });
+
+  // ---------- Sottopagine delle impostazioni ----------
+  function campo(id, etichetta, valore, tipo = "text", extra = "") {
+    return `<div class="campo"><label for="${id}">${etichetta}</label><input type="${tipo}" id="${id}" value="${esc(valore || "")}" ${extra}></div>`;
+  }
+  const GRUPPI = ["Non indicato", "0+", "0-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
+
+  const PAGINE = {
+    profilo: () => ({
+      titolo: "Profilo del paziente",
+      html() {
+        const p = leggiProfilo();
+        return `
+          ${p.esempio ? `<p class="avvertenza">Questi sono <b>dati di esempio</b> inventati per la demo. Modificali e salva.</p>` : ""}
+          <form id="form-profilo" novalidate>
+            <p class="gruppo-titolo" style="margin-top:0">Dati personali</p>
+            <div class="card">
+              <div class="riga-due">${campo("pf-nome", "Nome", p.nome, "text", 'autocomplete="off" maxlength="40"')}${campo("pf-cognome", "Cognome", p.cognome, "text", 'autocomplete="off" maxlength="40"')}</div>
+              <div class="riga-due">${campo("pf-nascita", "Data di nascita", p.dataNascita, "date")}${campo("pf-tel", "Telefono di " + esc(p.nome || "Maria"), p.telefono, "tel", 'inputmode="tel" maxlength="20" placeholder="Es. il tuo numero per la demo"')}</div>
+            </div>
+            <p class="gruppo-titolo">Scheda medica</p>
+            <div class="card">
+              <div class="campo"><label for="pf-gruppo">Gruppo sanguigno</label><select id="pf-gruppo">${GRUPPI.map(g => `<option ${g === p.gruppo ? "selected" : ""}>${g}</option>`).join("")}</select></div>
+              <div class="campo"><label for="pf-allergie">Allergie</label><textarea id="pf-allergie" maxlength="200">${esc(p.allergie)}</textarea></div>
+              <div class="campo"><label for="pf-condizioni">Condizioni note</label><textarea id="pf-condizioni" maxlength="200">${esc(p.condizioni)}</textarea></div>
+              <div class="campo"><label for="pf-farmaci">Farmaci (come prescritti dal medico)</label><textarea id="pf-farmaci" maxlength="300">${esc(p.farmaci)}</textarea>
+                <p class="aiuto-campo">Solo un promemoria per chi soccorre: Vicino non suggerisce né modifica farmaci o dosi.</p></div>
+              <div class="campo" style="margin:0"><label for="pf-note">Note</label><textarea id="pf-note" maxlength="300">${esc(p.note)}</textarea></div>
+            </div>
+            <p class="errore" id="pf-errore"></p>
+            <button type="submit" class="btn btn-primario btn-blocco" style="margin-top:var(--sp-4)">Salva profilo</button>
+          </form>`;
+      },
+      monta(corpo) {
+        $("#form-profilo", corpo).onsubmit = e => {
+          e.preventDefault();
+          const p = leggiProfilo();
+          const nome = $("#pf-nome", corpo).value.trim();
+          if (!nome) { $("#pf-errore", corpo).textContent = "Il nome è obbligatorio."; $("#pf-nome", corpo).classList.add("non-valido"); $("#pf-nome", corpo).focus(); return; }
+          Object.assign(p, {
+            nome, cognome: $("#pf-cognome", corpo).value.trim(), dataNascita: $("#pf-nascita", corpo).value,
+            telefono: $("#pf-tel", corpo).value.trim(), gruppo: $("#pf-gruppo", corpo).value,
+            allergie: $("#pf-allergie", corpo).value.trim(), condizioni: $("#pf-condizioni", corpo).value.trim(),
+            farmaci: $("#pf-farmaci", corpo).value.trim(), note: $("#pf-note", corpo).value.trim()
+          });
+          salvaProfilo(p); aggiorna(true); indietro(); toast("Profilo salvato");
+        };
+        if (elementoPrima && elementoPrima.hasAttribute && elementoPrima.hasAttribute("data-manca-numero")) {
+          toast("Aggiungi il numero di telefono per poter chiamare");
+          setTimeout(() => $("#pf-tel", corpo).focus(), 300);
+        }
+      }
+    }),
+
+    contatti: () => ({
+      titolo: "Contatti di emergenza",
+      html() {
+        const p = leggiProfilo();
+        const righe = p.contatti.map((c, i) => `
+          <div class="card" style="margin-bottom:var(--sp-3)" data-contatto="${i}">
+            <div class="riga-due">${campo("ct-nome-" + i, "Nome", c.nome, "text", 'maxlength="40"')}${campo("ct-rel-" + i, "Relazione", c.relazione, "text", 'maxlength="30" placeholder="Es. Figlio, Vicina"')}</div>
+            ${campo("ct-tel-" + i, "Telefono", c.telefono, "tel", 'inputmode="tel" maxlength="20"')}
+            <button type="button" class="btn btn-pericolo btn-piccolo" data-rimuovi="${i}">${icona("i-cestino", "ic-s")}Rimuovi</button>
+          </div>`).join("");
+        return `<p class="vista-sotto" style="margin:0 0 var(--sp-4)">Il primo contatto compare come «Chiama ${esc(p.contatti[0] ? p.contatti[0].nome : "Luca")}» nella scheda Aiuto dell'app di ${esc(NP())}.</p>
+          <form id="form-contatti" novalidate>${righe || `<div class="vuoto" style="margin-bottom:var(--sp-3)"><b>Nessun contatto</b>Aggiungi almeno una persona da chiamare.</div>`}
+          ${p.contatti.length < 5 ? `<button type="button" class="btn btn-secondario btn-blocco" id="ct-aggiungi">${icona("i-piu")}Aggiungi contatto</button>` : ""}
+          <button type="submit" class="btn btn-primario btn-blocco" style="margin-top:var(--sp-3)">Salva contatti</button></form>`;
+      },
+      monta(corpo) {
+        const leggiForm = () => $$("[data-contatto]", corpo).map(el => {
+          const i = el.dataset.contatto;
+          return { nome: $("#ct-nome-" + i, corpo).value.trim(), relazione: $("#ct-rel-" + i, corpo).value.trim(), telefono: $("#ct-tel-" + i, corpo).value.trim() };
+        });
+        const salva = (lista, messaggio) => { const p = leggiProfilo(); p.contatti = lista; salvaProfilo(p); ricaricaPagina(); aggiorna(true); if (messaggio) toast(messaggio); };
+        const agg = $("#ct-aggiungi", corpo);
+        if (agg) agg.onclick = () => { const l = leggiForm(); l.push({ nome: "", relazione: "", telefono: "" }); salva(l); $$("[data-contatto] input", corpo).slice(-3)[0].focus(); };
+        corpo.onclick = e => { const r = e.target.closest("[data-rimuovi]"); if (!r) return; const l = leggiForm(); l.splice(+r.dataset.rimuovi, 1); salva(l, "Contatto rimosso"); };
+        $("#form-contatti", corpo).onsubmit = e => { e.preventDefault(); salva(leggiForm().filter(c => c.nome || c.telefono), "Contatti salvati"); };
+      }
+    }),
+
+    centro: () => ({
+      titolo: "Centro medico",
+      html() {
+        const p = leggiProfilo();
+        return `<form id="form-centro" novalidate>
+          <p class="gruppo-titolo" style="margin-top:0">Centro medico collegato</p>
+          <div class="card">${campo("cm-nome", "Nome del centro", p.centro.nome, "text", 'maxlength="60"')}${campo("cm-tel", "Telefono", p.centro.telefono, "tel", 'inputmode="tel" maxlength="20"')}</div>
+          <p class="gruppo-nota">Riceve gli avvisi critici e le richieste di aiuto (SOS). Quando un operatore prende in carico un avviso, lo vedi nella scheda Avvisi.</p>
+          <p class="gruppo-titolo">Medico di base</p>
+          <div class="card">${campo("md-nome", "Nome", p.medico.nome, "text", 'maxlength="60" placeholder="Es. Dott.ssa ..."')}${campo("md-tel", "Telefono", p.medico.telefono, "tel", 'inputmode="tel" maxlength="20"')}</div>
+          <button type="submit" class="btn btn-primario btn-blocco" style="margin-top:var(--sp-4)">Salva</button></form>`;
+      },
+      monta(corpo) {
+        $("#form-centro", corpo).onsubmit = e => {
+          e.preventDefault();
+          const p = leggiProfilo();
+          p.centro = { nome: $("#cm-nome", corpo).value.trim(), telefono: $("#cm-tel", corpo).value.trim() };
+          p.medico = { nome: $("#md-nome", corpo).value.trim(), telefono: $("#md-tel", corpo).value.trim() };
+          salvaProfilo(p); aggiorna(true); indietro(); toast("Centro medico salvato");
+        };
+      }
+    }),
+
+    soglie: () => ({
+      titolo: "Soglie",
+      html() {
+        return `<p class="avvertenza"><b>Le soglie sono impostate dal medico curante.</b> Qui puoi solo consultarle. Nel prototipo sono valori dimostrativi definiti nel file comune.js.</p>` +
+          PARAMETRI.map(p => {
+            const s = SOGLIE[p];
+            const fuori = (a, b) => [a !== null ? "sotto " + a : null, b !== null ? "sopra " + b : null].filter(Boolean).join(" o ") || "—";
+            return `<p class="gruppo-titolo">${esc(s.nome)}</p><div class="gruppo"><table class="tabella">
+              <tr><th>Nei limiti</th><td>${esc(fasciaTesto(s))} ${esc(s.unita)}</td></tr>
+              <tr><th>Attenzione</th><td>${esc(fuori(s.min, s.max))}</td></tr>
+              <tr><th>Critico</th><td>${esc(fuori(s.critMin, s.critMax))}</td></tr></table></div>`;
+          }).join("") +
+          `<p class="gruppo-nota" style="margin-top:var(--sp-4)">Un valore «Attenzione» avvisa te. Un valore «Critico» avvisa te e il centro medico.</p>`;
+      }
+    }),
+
+    dispositivi: () => ({
+      titolo: "Dispositivi e fonti dati", vivo: true,
+      html() {
+        const o = statoOrologio();
+        return `<p class="gruppo-titolo" style="margin-top:0">${NOME_OROLOGIO}</p>
+          <div class="gruppo">
+            <div class="riga"><span class="riga-icona" style="background:var(--testo)">${icona("i-orologio")}</span>
+              <span class="riga-testo"><b>${NOME_OROLOGIO} di ${esc(NP())}</b><small>Fornisce battito e passi</small></span>
+              <span class="pill ${o.collegato ? "acqua" : ""}">${o.collegato ? "Collegato" : "Non collegato"}</span></div>
+            <div class="riga"><span class="riga-testo"><b>Ultima sincronizzazione</b></span><span class="riga-valore">${o.ultima ? esc(formattaOra(o.ultima.timestamp)) : "Mai"}</span></div>
+          </div>
+          <p class="gruppo-nota">Lo stato risulta «Collegato» se nell'ultima ora è arrivata almeno una misura dallo ${NOME_OROLOGIO.toLowerCase()}.</p>
+          <p class="gruppo-titolo">Altri parametri</p>
+          <div class="gruppo">
+            <div class="riga"><span class="riga-icona bg-glicemia">${icona("i-goccia")}</span><span class="riga-testo"><b>Glicemia</b><small>Simulata nel prototipo</small></span></div>
+            <div class="riga"><span class="riga-icona bg-pressione">${icona("i-pressione")}</span><span class="riga-testo"><b>Pressione</b><small>Simulata nel prototipo</small></span></div>
+          </div>
+          <p class="avvertenza">Nel prototipo le misure sono generate da un simulatore. In un uso reale arriverebbero da dispositivi di misura idonei, scelti con il medico.</p>`;
+      }
+    }),
+
+    privacy: () => ({
+      titolo: "Dati e privacy",
+      html() {
+        return `<div class="testo-lungo">
+          <div class="blocco-info"><h3>Dove sono i dati</h3>
+            <p>Nel prototipo tutti i dati (misure, avvisi, promemoria, profilo) restano <b>solo nel browser di questo dispositivo</b>, nel suo spazio locale. Non vengono inviati a server esterni.</p>
+            <p>Maria, Luca e tutti i valori mostrati sono <b>inventati</b>: nessun dato reale.</p></div>
+          <div class="blocco-info"><h3>Dati sanitari</h3>
+            <p>In un uso reale questi sarebbero dati relativi alla salute, che il GDPR (Regolamento UE 2016/679, art. 9) considera categorie particolari. Servirebbero il consenso esplicito della persona, la cifratura dei dati, l'accesso limitato a familiari e centro autorizzati e la possibilità di consultare, esportare e cancellare i propri dati.</p></div>
+        </div>
+        <p class="gruppo-titolo">I tuoi dati</p>
+        <div class="gruppo">
+          <button class="riga" data-azione="esporta"><span class="riga-icona" style="background:var(--azzurro)">${icona("i-scarica")}</span><span class="riga-testo"><b>Esporta dati</b><small>Scarica un file JSON con misure, avvisi, promemoria e profilo</small></span></button>
+          <button class="riga" data-azione="elimina"><span class="riga-icona" style="background:var(--corallo-scuro)">${icona("i-cestino")}</span><span class="riga-testo"><b style="color:var(--corallo-scuro)">Elimina tutti i dati</b><small>Da questo dispositivo, per tutte le app di Vicino</small></span></button>
+        </div>`;
+      },
+      monta(corpo) {
+        $("[data-azione='esporta']", corpo).onclick = esportaDati;
+        $("[data-azione='elimina']", corpo).onclick = () => apriFoglio({
+          titolo: "Eliminare tutti i dati?",
+          testo: "Verranno cancellati da questo dispositivo misure, avvisi, promemoria, profilo e impostazioni. L'operazione non si può annullare.",
+          azioni: [
+            { testo: icona("i-cestino") + "Elimina tutti i dati", classe: "btn-pericolo pieno", azione: eliminaTutto },
+            { testo: "Annulla", classe: "btn-contorno" }
+          ]
+        });
+      }
+    }),
+
+    informazioni: () => ({
+      titolo: "Informazioni",
+      html() {
+        return `<div class="card" style="text-align:center">
+            <svg class="logo" style="width:64px;height:64px;display:block;margin:0 auto var(--sp-3)" aria-hidden="true"><use href="#i-logo"/></svg>
+            <h3 style="margin:0;font-size:22px">Vicino</h3>
+            <p class="vista-sotto" style="margin:4px 0 0">Versione ${VERSIONE} (prototipo)</p>
+            <p style="margin:var(--sp-3) 0 0">Vicino aiuta una persona anziana che vive da sola e chi le vuole bene: i valori misurati arrivano al familiare e, se un valore è critico, anche al centro medico.</p>
+          </div>
+          <p class="avvertenza"><b>Prototipo dimostrativo.</b> Vicino non è un dispositivo medico, non ha certificazioni, non fa diagnosi e non sostituisce il medico. In caso di emergenza chiama il 112.</p>
+          <div class="gruppo">
+            ${riga({ icona: "i-contatti", colore: "var(--acqua)", titolo: "Team", sotto: "Team Vicino · Hackathon, dicembre 2026", apri: "crediti" })}
+            ${riga({ icona: "i-stelle", colore: "var(--azzurro)", titolo: "Crediti", apri: "crediti" })}
+            ${riga({ icona: "i-documento", colore: "var(--testo-2)", titolo: "Termini d'uso", apri: "termini" })}
+            ${riga({ icona: "i-scudo", colore: "var(--testo-2)", titolo: "Informativa privacy", apri: "informativa" })}
+            ${riga({ icona: "i-codice", colore: "var(--testo-2)", titolo: "Licenze open source", apri: "licenze" })}
+          </div>
+          <p class="piede">© 2026 Team Vicino<br>Codice: PolyForm Noncommercial 1.0.0 · Testi e grafica: CC BY-NC 4.0<br>Uso non commerciale.</p>`;
+      }
+    }),
+
+    crediti: () => ({
+      titolo: "Team e crediti",
+      html() {
+        return `<div class="testo-lungo">
+          <div class="blocco-info"><h3>Team</h3><p>Vicino è stato progettato e sviluppato dal Team Vicino durante un hackathon dedicato alla salute delle persone anziane (dicembre 2026).</p></div>
+          <div class="blocco-info"><h3>Componenti di terzi</h3><ul><li>Chart.js 4.4.1 per i grafici (licenza MIT)</li></ul></div>
+          <div class="blocco-info"><h3>Grafica</h3><p>Logo e icone sono disegni originali del team, in SVG. Le emoji sono quelle del sistema operativo del dispositivo.</p></div>
+          <div class="blocco-info"><h3>Informazioni sulla salute</h3><p>I testi delle spiegazioni sono informazioni generali scritte dal team. Per approfondire: Ministero della Salute (salute.gov.it) e Istituto Superiore di Sanità (issalute.it).</p></div>
+        </div>`;
+      }
+    }),
+
+    termini: () => ({
+      titolo: "Termini d'uso",
+      html() {
+        return `<div class="testo-lungo">
+          <p class="vista-sotto">Ultimo aggiornamento: dicembre 2026 · versione ${VERSIONE}</p>
+          <h3>1. Che cos'è Vicino</h3><p>Vicino è un prototipo dimostrativo realizzato durante un hackathon. Serve a mostrare un'idea di servizio, non a un uso clinico.</p>
+          <h3>2. Non è un dispositivo medico</h3><p>Vicino non è un dispositivo medico, non è certificato e non fa diagnosi. Le soglie, gli stati («Nei limiti», «Attenzione», «Critico») e le spiegazioni sono informazioni generali e non sostituiscono il parere del medico.</p>
+          <h3>3. Farmaci e cure</h3><p>Vicino non suggerisce, non calcola e non modifica farmaci, dosi o terapie. I promemoria riportano solo quanto indicato dal medico.</p>
+          <h3>4. Emergenze</h3><p>Vicino non garantisce che gli avvisi arrivino in tempo. In caso di emergenza chiama sempre il 112.</p>
+          <h3>5. Dati</h3><p>Nel prototipo i dati sono simulati e restano nel browser del dispositivo. Vedi l'Informativa privacy.</p>
+          <h3>6. Uso non commerciale</h3><p>Il codice è distribuito con licenza PolyForm Noncommercial 1.0.0 e i testi con licenza CC BY-NC 4.0: è consentito solo l'uso non commerciale.</p>
+          <h3>7. Nessuna garanzia</h3><p>Il prototipo è fornito «così com'è», senza garanzie di funzionamento.</p>
+        </div>`;
+      }
+    }),
+
+    informativa: () => ({
+      titolo: "Informativa privacy",
+      html() {
+        return `<div class="testo-lungo">
+          <p class="avvertenza">Informativa di esempio per il prototipo. In un servizio reale andrebbe redatta con il titolare del trattamento e un consulente privacy.</p>
+          <h3>Quali dati</h3><p>Valori misurati (glicemia, battito, pressione, passi), avvisi, promemoria e scheda medica. Nel prototipo sono tutti inventati.</p>
+          <h3>Dove sono conservati</h3><p>Solo nello spazio locale del browser del dispositivo (localStorage). Il prototipo non li invia a server esterni e non usa servizi di tracciamento.</p>
+          <h3>Chi li vede</h3><p>Nel servizio immaginato: la persona assistita, i familiari che lei autorizza e il centro medico collegato, solo per gli avvisi critici e le richieste di aiuto.</p>
+          <h3>Base giuridica</h3><p>Per i dati relativi alla salute (art. 9 GDPR) servirebbe il consenso esplicito della persona assistita.</p>
+          <h3>I tuoi diritti</h3><p>Accesso, rettifica, cancellazione e portabilità dei dati. Nel prototipo puoi esportare o eliminare tutto da Impostazioni › Dati e privacy.</p>
+        </div>`;
+      }
+    }),
+
+    licenze: () => ({
+      titolo: "Licenze open source",
+      html() {
+        return `<div class="testo-lungo">
+          <div class="blocco-info"><h3>Vicino</h3><p>Codice: PolyForm Noncommercial License 1.0.0.<br>Documentazione, testi e grafica: Creative Commons Attribuzione – Non commerciale 4.0 Internazionale (CC BY-NC 4.0).</p></div>
+          <div class="blocco-info"><h3>Chart.js 4.4.1</h3><p>Licenza MIT · caricato da cdnjs.cloudflare.com</p></div>
+          <pre class="licenza">The MIT License (MIT)
+
+Copyright (c) 2014-2022 Chart.js Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+        </div>`;
+      }
+    })
+  };
+
+  function esportaDati() {
+    const dati = {
+      app: "Vicino " + VERSIONE + " (prototipo)", esportatoIl: new Date().toISOString(),
+      nota: "Dati simulati del prototipo",
+      misure: leggi("misure"), alert: leggi("alert"), promemoria: leggi("promemoria"),
+      profilo_paziente: leggiOggetto("profilo_paziente", null)
+    };
+    const blob = new Blob([JSON.stringify(dati, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "vicino-dati-" + oggiStr() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("File esportato");
+  }
+
+  function eliminaTutto() {
+    resetDati();
+    ["visti_familiare", "promemoria", "profilo_paziente", "impostazioni_familiare", "impostazioni_anziano"].forEach(k => localStorage.removeItem(k));
+    impostazioni = Object.assign({}, IMPOSTAZIONI_PREDEFINITE, { ultimaScheda: vistaCorrente });
+    avvisiConosciuti = null;
+    chiudiPagine(); aggiorna(true);
+    toast("Tutti i dati sono stati eliminati");
+  }
+
+  // =========================================================
+  // 12. PROMEMORIA PER MARIA (chiave "promemoria", letta da anziano.html)
+  // =========================================================
+  const CHIAVE_PROMEMORIA = "promemoria";
+  const TIPI = [
+    { id: "sveglia", nome: "Sveglia", icona: "⏰" },   // suona a tutto schermo nell'app dell'anziano
+    { id: "medicina", nome: "Medicina", icona: "💊" }, { id: "visita", nome: "Visita medica", icona: "🩺" },
+    { id: "pasto", nome: "Pasto", icona: "🍽️" }, { id: "acqua", nome: "Bere acqua", icona: "💧" },
+    { id: "attivita", nome: "Attività", icona: "🚶" }, { id: "altro", nome: "Altro", icona: "📌" }
+  ];
+  const GIORNI = [
+    { n: 1, lettera: "L", corto: "Lun" }, { n: 2, lettera: "M", corto: "Mar" }, { n: 3, lettera: "M", corto: "Mer" },
+    { n: 4, lettera: "G", corto: "Gio" }, { n: 5, lettera: "V", corto: "Ven" }, { n: 6, lettera: "S", corto: "Sab" }, { n: 0, lettera: "D", corto: "Dom" }
+  ];
+  const NOMI_GIORNI = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+  let idInModifica = null, daEliminare = null, timerElimina = null, firmaPromemoria = "";
+
+  function tipoDa(id) { return TIPI.find(t => t.id === id) || TIPI[TIPI.length - 1]; }
+  function leggiPromemoria() { const l = leggi(CHIAVE_PROMEMORIA); return Array.isArray(l) ? l : []; }
+  function scriviPromemoria(lista) { scrivi(CHIAVE_PROMEMORIA, lista); }
+  function valeIlGiorno(p, giorno) {
+    if (giorno < p.data) return false;
+    if (p.fine && giorno > p.fine) return false;
+    if (p.ripeti === "mai") return giorno === p.data;
+    if (p.ripeti === "ogni-giorno") return true;
+    if (p.ripeti === "settimana") return (p.giorni || []).indexOf(daStr(giorno).getDay()) !== -1;
+    return false;
+  }
+  function concluso(p) { return oggiStr() > (p.ripeti === "mai" ? p.data : (p.fine || "9999-12-31")); }
+  function descriviRipetizione(p) {
+    let t;
+    if (p.ripeti === "mai") t = "Solo " + dataBreve(p.data);
+    else if (p.ripeti === "ogni-giorno" || (p.giorni || []).length === 7) t = "Ogni giorno";
+    else t = GIORNI.filter(g => (p.giorni || []).includes(g.n)).map(g => g.corto).join(", ");
+    t += " alle " + p.ora;
+    if (p.ripeti !== "mai" && p.data > oggiStr()) t += " · dal " + dataBreve(p.data);
+    if (p.ripeti !== "mai" && p.fine) t += " · fino al " + dataBreve(p.fine);
+    return t;
+  }
+  // Stato calcolato da vicino.js: le due app usano la stessa regola
+  function statoOggi(p) {
+    const s = Vicino.statoDiOggi(p);
+    if (s.stato === "confermato")     return { classe: "fatto", testo: "✓ Fatto alle " + soloOra(s.alle) };
+    if (s.stato === "non_confermato") return { classe: "non-confermato", testo: "Non confermato" };
+    if (s.stato === "suonando")       return { classe: "suonando", testo: "⏰ Sta suonando da " + NP() };
+    if (s.stato === "in_attesa")      return { classe: "", testo: "In attesa di «Fatto»" };
+    if (s.stato === "passato")        return { classe: "", testo: "Orario passato" };
+    return { classe: "", testo: "Programmato" };
+  }
+
+  function mostraPromemoria() {
+    const firma = (localStorage.getItem(CHIAVE_PROMEMORIA) || "") + "|" + oggiStr() + "|" + minutiAdesso() + "|" + daEliminare;
+    if (firma === firmaPromemoria) return;
+    firmaPromemoria = firma;
+    const tutti = leggiPromemoria(), oggi = oggiStr();
+    const diOggi = tutti.filter(p => valeIlGiorno(p, oggi)).sort((a, b) => a.ora < b.ora ? -1 : 1);
+    $("#lista-oggi").innerHTML = diOggi.length ? diOggi.map(p => {
+      const s = statoOggi(p);
+      return `<li class="promemoria"><div class="pm-ora">${esc(p.ora)}</div><div class="pm-testo">
+        <p class="pm-titolo">${tipoDa(p.tipo).icona} ${esc(p.titolo)}</p>
+        ${p.note ? `<p class="pm-dettaglio">${esc(p.note)}</p>` : ""}
+        <span class="stato-pm ${s.classe}">${s.testo}</span></div></li>`;
+    }).join("") : `<li class="vuoto">Nessun promemoria per oggi.</li>`;
+
+    const ordinati = tutti.slice().sort((a, b) => { const ca = concluso(a), cb = concluso(b); if (ca !== cb) return ca ? 1 : -1; return a.ora < b.ora ? -1 : 1; });
+    $("#lista-tutti").innerHTML = ordinati.length ? ordinati.map(p => {
+      const tipo = tipoDa(p.tipo), fine = concluso(p), conf = daEliminare === p.id;
+      return `<li class="promemoria${fine ? " concluso" : ""}"><div class="pm-icona" aria-hidden="true">${tipo.icona}</div><div class="pm-testo">
+        <p class="pm-titolo">${esc(p.titolo)}</p>
+        <p class="pm-dettaglio">${tipo.nome} · ${esc(descriviRipetizione(p))}${fine ? " · <strong>concluso</strong>" : ""}</p>
+        ${p.note ? `<p class="pm-dettaglio">“${esc(p.note)}”</p>` : ""}
+        <div class="pm-azioni">
+          <button type="button" class="btn btn-contorno btn-piccolo" data-azione="modifica" data-id="${esc(p.id)}">Modifica</button>
+          <button type="button" class="btn btn-pericolo btn-piccolo${conf ? " pieno" : ""}" data-azione="elimina" data-id="${esc(p.id)}">${conf ? "Sicuro? Tocca di nuovo" : "Elimina"}</button>
+        </div></div></li>`;
+    }).join("") : `<li class="vuoto">Ancora nessun promemoria. Premi «Nuovo» per crearne uno.</li>`;
+  }
+
+  function creaChips() {
+    $("#pm-tipi").innerHTML = TIPI.map(t => `<label class="chip"><input type="radio" name="pm-tipo" value="${t.id}"><span><span aria-hidden="true">${t.icona}</span> ${t.nome}</span></label>`).join("");
+    $("#pm-giorni").innerHTML = GIORNI.map(g => `<label class="chip"><input type="checkbox" name="pm-giorno" value="${g.n}" aria-label="${NOMI_GIORNI[g.n]}"><span aria-hidden="true">${g.lettera}</span></label>`).join("");
+  }
+  function aggiornaCampiRipeti() {
+    const r = $("#pm-ripeti").value;
+    $("#campo-giorni").hidden = r !== "settimana";
+    $("#campo-fine").hidden = r === "mai";
+    if (r === "settimana" && !$('input[name="pm-giorno"]:checked')) {
+      const g = daStr($("#pm-data").value || oggiStr()).getDay();
+      $(`input[name="pm-giorno"][value="${g}"]`).checked = true;
+    }
+  }
+  function pulisciErrori() {
+    ["titolo", "data", "ora", "giorni", "fine"].forEach(c => { $("#err-" + c).textContent = ""; });
+    $$("#modulo-promemoria .non-valido").forEach(el => el.classList.remove("non-valido"));
+  }
+  function apriModulo(p) {
+    idInModifica = p ? p.id : null;
+    pulisciErrori();
+    const tra1ora = new Date(); tra1ora.setHours(tra1ora.getHours() + 1, 0, 0, 0);
+    $("#modulo-titolo").textContent = p ? "Modifica promemoria" : "Nuovo promemoria";
+    $("#pm-titolo").value = p ? p.titolo : "";
+    $("#pm-data").value = p ? p.data : dataStr(tra1ora);
+    $("#pm-ora").value = p ? p.ora : dueCifre(tra1ora.getHours()) + ":00";
+    $("#pm-ripeti").value = p ? p.ripeti : "mai";
+    $("#pm-fine").value = p ? (p.fine || "") : "";
+    $("#pm-note").value = p ? (p.note || "") : "";
+    $("#pm-conferma").checked = p ? !!p.conferma : true;
+    $(`input[name="pm-tipo"][value="${tipoDa(p ? p.tipo : "medicina").id}"]`).checked = true;
+    $$('input[name="pm-giorno"]').forEach(c => { c.checked = !!(p && p.giorni && p.giorni.includes(+c.value)); });
+    aggiornaCampiRipeti();
+    $("#modulo-promemoria").hidden = false;
+    $("#btn-nuovo-promemoria").setAttribute("aria-expanded", "true");
+    $("#modulo-promemoria").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    $("#pm-titolo").focus({ preventScroll: true });
+  }
+  function chiudiModulo() {
+    idInModifica = null; pulisciErrori();
+    $("#modulo-promemoria").hidden = true;
+    $("#btn-nuovo-promemoria").setAttribute("aria-expanded", "false");
+  }
+  function errore(campo, idInput, testo) {
+    $("#err-" + campo).textContent = testo;
+    if (idInput) $("#" + idInput).classList.add("non-valido");
+  }
+  function salvaDalModulo(e) {
+    e.preventDefault(); pulisciErrori();
+    const titolo = $("#pm-titolo").value.trim(), data = $("#pm-data").value, ora = $("#pm-ora").value;
+    const ripeti = $("#pm-ripeti").value, fine = ripeti === "mai" ? "" : $("#pm-fine").value;
+    const note = $("#pm-note").value.trim(), conferma = $("#pm-conferma").checked;
+    const tipo = $('input[name="pm-tipo"]:checked').value;
+    const giorni = ripeti !== "settimana" ? [] : $$('input[name="pm-giorno"]:checked').map(c => +c.value);
+    let primo = null;
+    if (!titolo) { errore("titolo", "pm-titolo", "Scrivi cosa deve ricordare " + NP() + "."); primo = primo || "pm-titolo"; }
+    if (!data) { errore("data", "pm-data", "Scegli il giorno."); primo = primo || "pm-data"; }
+    if (!ora) { errore("ora", "pm-ora", "Scegli l'ora."); primo = primo || "pm-ora"; }
+    if (data && ora && ripeti === "mai" && !idInModifica) {
+      const quando = daStr(data); quando.setHours(+ora.split(":")[0], +ora.split(":")[1]);
+      if (quando < new Date()) { errore("ora", "pm-ora", "Questo orario è già passato: scegline uno futuro."); primo = primo || "pm-ora"; }
+    }
+    if (ripeti === "settimana" && !giorni.length) { errore("giorni", null, "Scegli almeno un giorno."); primo = primo || "pm-ripeti"; }
+    if (fine && data && fine < data) { errore("fine", "pm-fine", "La data di fine deve essere dopo il giorno di inizio."); primo = primo || "pm-fine"; }
+    if (primo) { $("#" + primo).focus(); return; }
+
+    let lista = leggiPromemoria();
+    const adesso = new Date().toISOString();
+    if (idInModifica) {
+      // ...p tiene anche i campi che il modulo non tocca (es. "suonati" scritto dall'app dell'anziano)
+      lista = lista.map(p => p.id !== idInModifica ? p : {
+        ...p, titolo, tipo, data, ora, ripeti, giorni, fine, note, conferma,
+        autore: p.autore || NF(), modificatoIl: adesso, fatti: p.fatti || {}
+      });
+    } else {
+      lista.push({ id: "pm-" + Date.now() + "-" + Math.floor(Math.random() * 1000), titolo, tipo, data, ora, ripeti, giorni, fine, note, conferma, autore: NF(), creatoIl: adesso, modificatoIl: adesso, fatti: {} });
+    }
+    scriviPromemoria(lista);
+    const eraModifica = !!idInModifica;
+    chiudiModulo(); mostraPromemoria(); aggiorna(true);
+    toast(eraModifica ? "Promemoria aggiornato" : "Promemoria salvato: comparirà nell'app di " + NP());
+    $("#btn-nuovo-promemoria").focus();
+  }
+
+  $("#lista-tutti").addEventListener("click", e => {
+    const b = e.target.closest("button[data-azione]"); if (!b) return;
+    const id = b.dataset.id;
+    if (b.dataset.azione === "modifica") { const p = leggiPromemoria().find(x => x.id === id); if (p) apriModulo(p); return; }
+    clearTimeout(timerElimina);
+    if (daEliminare === id) {
+      scriviPromemoria(leggiPromemoria().filter(x => x.id !== id));
+      daEliminare = null;
+      if (idInModifica === id) chiudiModulo();
+      mostraPromemoria(); toast("Promemoria eliminato");
+    } else {
+      daEliminare = id; mostraPromemoria();
+      const n = $(`#lista-tutti button[data-azione="elimina"][data-id="${id}"]`); if (n) n.focus();
+      timerElimina = setTimeout(() => { daEliminare = null; mostraPromemoria(); }, 4000);
+    }
+  });
+  $("#btn-nuovo-promemoria").addEventListener("click", () => apriModulo(null));
+  $("#btn-annulla-promemoria").addEventListener("click", () => { chiudiModulo(); $("#btn-nuovo-promemoria").focus(); });
+  $("#pm-ripeti").addEventListener("change", aggiornaCampiRipeti);
+  $("#modulo-promemoria").addEventListener("submit", salvaDalModulo);
+
+  // =========================================================
+  // 13. STRUMENTI DEMO
+  // =========================================================
+  $("#btn-normale").addEventListener("click", () => { salvaMisura(generaMisuraDemo("normale")); aggiorna(); });
+  $("#btn-attenzione").addEventListener("click", () => { salvaMisura(generaMisuraDemo("attenzione")); aggiorna(); });
+  $("#btn-critica").addEventListener("click", () => { salvaMisura(generaMisuraDemo("critico")); aggiorna(); });
+  $("#btn-azzera").addEventListener("click", () => {
+    resetDati(); localStorage.removeItem("visti_familiare"); avvisiConosciuti = null; aggiorna(true); toast("Misure e avvisi azzerati");
+  });
+  // Demo: una sveglia per adesso, così suona subito nell'app dell'anziano
+  $("#btn-prova-sveglia").addEventListener("click", () => {
+    const adesso = new Date(), iso = adesso.toISOString();
+    const lista = leggiPromemoria();
+    lista.push({ id: "pm-" + Date.now() + "-prova", titolo: "Sveglia di prova", tipo: "sveglia", data: dataStr(adesso),
+      ora: dueCifre(adesso.getHours()) + ":" + dueCifre(adesso.getMinutes()), ripeti: "mai", giorni: [], fine: "",
+      note: "", conferma: true, autore: NF(), creatoIl: iso, modificatoIl: iso, fatti: {} });
+    scriviPromemoria(lista); mostraPromemoria(); aggiorna(true);
+    toast("Sveglia di prova: suona adesso nell'app di " + NP());
+  });
+
+  $("#btn-maria-fatto").addEventListener("click", () => {
+    const oggi = oggiStr(), lista = leggiPromemoria();
+    const daFare = lista.filter(p => valeIlGiorno(p, oggi) && !(p.fatti && p.fatti[oggi])).sort((a, b) => a.ora < b.ora ? -1 : 1)[0];
+    if (!daFare) { toast("Nessun promemoria da segnare come fatto oggi"); return; }
+    lista.forEach(p => { if (p.id === daFare.id) { p.fatti = p.fatti || {}; p.fatti[oggi] = new Date().toISOString(); } });
+    scriviPromemoria(lista); mostraPromemoria(); aggiorna(true);
+  });
+
+  // =========================================================
+  // 14. AGGIORNAMENTO: ogni 2 secondi e con l'evento "storage"
+  //     Ridisegna solo le parti i cui dati sono cambiati.
+  // =========================================================
+  const firme = {};
+  function cambiato(chiave, valore) { if (firme[chiave] === valore) return false; firme[chiave] = valore; return true; }
+
+  function aggiorna(forza) {
+    if (forza === true) Object.keys(firme).forEach(k => delete firme[k]);
+    const raw = k => localStorage.getItem(k) || "";
+    const minuto = oggiStr() + minutiAdesso();
+    const imp = JSON.stringify(impostazioni);
+    const fM = raw("misure"), fA = raw("alert"), fV = raw("visti_familiare"), fP = raw("promemoria"), fPr = raw("profilo_paziente");
+
+    controllaNuoviAvvisi();
+    if (cambiato("riepilogo", fM + fA + fV + fP + fPr + imp + minuto)) renderRiepilogo();
+    if (cambiato("avvisi", fA + fV + imp + minuto)) renderAvvisi();
+    if (vistaCorrente === "andamenti" && cambiato("andamenti", fM + (forza === true ? Math.random() : ""))) renderAndamenti();
+    if (cambiato("impostazioni", fPr + imp + fM.length)) renderImpostazioni();
+    mostraPromemoria();
+    if (pila.length && pila[pila.length - 1].vivo && cambiato("pagina", fA + fV + fM + fPr + minuto)) ricaricaPagina();
+  }
+
+  // =========================================================
+  // 15. AVVIO
+  // =========================================================
+  creaChips();
+  creaCardParametri();
+  creaSparkline();
+  const iniziale = location.hash.slice(1);
+  vaiA(VISTE.includes(iniziale) ? iniziale : impostazioni.ultimaScheda, { focus: false });
+  aggiorna(true);
+  setInterval(aggiorna, 2000);                     // rilegge ogni 2 secondi
+  window.addEventListener("storage", () => aggiorna());   // e subito quando un'altra pagina cambia i dati
+  window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VISTE.includes(v) && v !== vistaCorrente) vaiA(v); });
+  </script>
+</body>
+</html>
