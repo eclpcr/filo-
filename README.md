@@ -7,9 +7,9 @@ Vicino **non è un dispositivo medico**, non fa diagnosi e non sostituisce il me
 
 Team Vicino:
 
-- _Nome Cognome_
-- _Nome Cognome_
-- _Nome Cognome_
+Emanuele  Calaprice
+Valerio Faraglia 
+Tommaso Massari
 
 ## Descrizione
 
